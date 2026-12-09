@@ -1,0 +1,4061 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Skyline Event Rentals — Serving all 50 States</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f7f8;
+      --surface: #ffffff;
+      --surface-soft: #e8f0f2;
+      --ink: #102c37;
+      --muted: #49636d;
+      --line: #c7d5d9;
+      --navy: #0b3447;
+      --blue: #087da2;
+      --cyan: #23b6cf;
+      --yellow: #f7c948;
+      --orange: #ed7a3b;
+      --green: #1f8367;
+      --red: #bc493d;
+      --shadow: 0 16px 36px rgba(11, 52, 71, .10);
+      --radius-lg: 22px;
+      --radius-md: 13px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #08171d;
+        --surface: #10242c;
+        --surface-soft: #17323c;
+        --ink: #eef8fa;
+        --muted: #b3c8ce;
+        --line: #2b4a55;
+        --navy: #d8f5fb;
+        --blue: #63cce8;
+        --cyan: #46cce0;
+        --yellow: #f5cd62;
+        --orange: #f5955f;
+        --green: #62c8a9;
+        --red: #ef8378;
+        --shadow: 0 18px 42px rgba(0, 0, 0, .30);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 0;
+      background:
+        linear-gradient(90deg, transparent 0 95%, color-mix(in srgb, var(--cyan) 12%, transparent) 95% 100%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", sans-serif;
+      line-height: 1.5;
+    }
+
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 34px 0 70px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(290px, .8fr);
+      gap: 26px;
+      align-items: stretch;
+      margin-top: 58px;
+      margin-bottom: 20px;
+    }
+
+    .hero-main {
+      position: relative;
+      overflow: hidden;
+      min-height: 330px;
+      padding: 42px;
+      background: var(--navy);
+      color: var(--bg);
+      border-radius: 4px 36px 4px 36px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hero-main { background: #d8f5fb; color: #0b2630; }
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -105px;
+      width: 330px;
+      height: 230px;
+      background: var(--yellow);
+      transform: rotate(-12deg);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      opacity: .96;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      font-weight: 700;
+      font-size: .86rem;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 26px;
+      height: 5px;
+      background: var(--yellow);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 700px;
+      margin-bottom: 22px;
+      font-family: "Bitter", serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: .98;
+      letter-spacing: -.045em;
+    }
+
+    .hero-copy {
+      max-width: 670px;
+      margin-bottom: 28px;
+      font-size: clamp(1rem, 2.2vw, 1.17rem);
+      color: color-mix(in srgb, currentColor 82%, transparent);
+    }
+
+    .tagline {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      margin: 0;
+      max-width: 570px;
+      padding: 12px 16px;
+      background: color-mix(in srgb, var(--bg) 13%, transparent);
+      border-left: 6px solid var(--yellow);
+      font-weight: 700;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .tagline { background: rgba(11, 38, 48, .08); }
+    }
+
+    .next-card {
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      background: var(--yellow);
+      color: #1e2c31;
+      border-radius: 30px 4px 30px 4px;
+    }
+
+    .next-card h2 {
+      font-family: "Bitter", serif;
+      font-size: 1.55rem;
+      line-height: 1.1;
+    }
+
+    .next-list {
+      display: grid;
+      gap: 12px;
+      padding: 0;
+      margin: 8px 0 22px;
+      list-style: none;
+    }
+
+    .next-list li {
+      display: grid;
+      grid-template-columns: 29px 1fr;
+      gap: 10px;
+      align-items: start;
+      font-weight: 600;
+    }
+
+    .num {
+      display: grid;
+      place-items: center;
+      width: 29px;
+      aspect-ratio: 1;
+      background: #102c37;
+      color: #fff;
+      border-radius: 50%;
+      font-size: .78rem;
+    }
+
+    .next-note {
+      margin-top: auto;
+      margin-bottom: 0;
+      padding-top: 17px;
+      border-top: 1px solid rgba(16, 44, 55, .3);
+      font-size: .86rem;
+    }
+
+    .section-nav {
+      position: sticky;
+      z-index: 20;
+      top: 8px;
+      display: flex;
+      gap: 8px;
+      overflow: hidden;
+      margin: 0 0 42px;
+      padding: 9px;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(11,52,71,.08);
+    }
+
+    .section-nav a {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 7px;
+      color: var(--muted);
+      text-align: center;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .section-nav a:hover,
+    .section-nav a:focus-visible {
+      background: var(--surface-soft);
+      color: var(--ink);
+      outline: none;
+    }
+
+    section { scroll-margin-top: 94px; }
+    .section { margin-top: 58px; }
+
+    /* Combined cleaning block: Home Cleaning + Commercial Cleaning as one area */
+    .cleaning-block {
+      margin-top: 58px;
+      padding: 30px 28px 34px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 6px 30px 6px 30px;
+    }
+    .cleaning-block > .section { margin-top: 0; }
+    .cleaning-block > #commercial-cleaning {
+      margin-top: 36px;
+      padding-top: 32px;
+      border-top: 2px solid var(--line);
+    }
+    @media (max-width: 760px) {
+      .cleaning-block { padding: 20px 14px 24px; }
+    }
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 430px);
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: "Bitter", serif;
+      font-size: clamp(1.75rem, 3vw, 2.6rem);
+      line-height: 1.05;
+      letter-spacing: -.025em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Hiring / Apply card */
+    .hiring-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(290px, .85fr);
+      overflow: hidden;
+      background: var(--navy);
+      color: var(--bg);
+      border-radius: 4px 36px 4px 36px;
+      box-shadow: var(--shadow);
+    }
+    @media (prefers-color-scheme: dark) {
+      .hiring-card { background: #d8f5fb; color: #0b2630; }
+      .hiring-job { border-color: rgba(11, 38, 48, .22); }
+      .hiring-job a { color: #0b2630; border-color: rgba(11, 38, 48, .45); }
+      .hiring-apply { background: #10242c; color: #eef8fa; }
+    }
+    .hiring-main { padding: 34px 36px; }
+    .hiring-badge {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 6px 11px;
+      background: var(--yellow);
+      color: #102c37;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .hiring-main h3 {
+      margin: 0 0 10px;
+      font-family: "Bitter", serif;
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+    }
+    .hiring-main > p { margin: 0 0 18px; line-height: 1.6; color: color-mix(in srgb, currentColor 84%, transparent); }
+    .hiring-channel {
+      margin: 0 0 20px;
+      padding: 16px 18px;
+      background: color-mix(in srgb, currentColor 10%, transparent);
+      border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+      border-left: 6px solid var(--yellow);
+    }
+    .hiring-channel strong { display: block; margin-bottom: 5px; font-family: "Bitter", serif; font-size: 1.08rem; }
+    .hiring-channel p { margin: 0 0 10px; font-size: .94rem; line-height: 1.55; color: color-mix(in srgb, currentColor 84%, transparent); }
+    .hiring-channel p:last-child { margin-bottom: 0; }
+    .hiring-channel a { color: inherit; font-weight: 800; text-underline-offset: 3px; }
+    .hiring-jobs { display: grid; margin: 0; padding: 0; list-style: none; }
+    .hiring-job {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 8px 16px;
+      align-items: center;
+      padding: 13px 0;
+      border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    }
+    .hiring-job strong { display: block; font-size: 1.02rem; }
+    .hiring-job small { display: block; color: color-mix(in srgb, currentColor 72%, transparent); }
+    .hiring-pay { font-family: "Bitter", serif; font-size: 1.25rem; font-weight: 700; color: var(--yellow); white-space: nowrap; }
+    @media (prefers-color-scheme: dark) { .hiring-pay { color: #9a6400; } }
+    .hiring-job a {
+      padding: 8px 13px;
+      border: 2px solid color-mix(in srgb, currentColor 55%, transparent);
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: .88rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .hiring-job a:hover, .hiring-job a:focus-visible { background: color-mix(in srgb, currentColor 12%, transparent); outline: none; }
+    .hiring-apply {
+      display: flex;
+      flex-direction: column;
+      padding: 34px 32px;
+      background: var(--yellow);
+      color: #1e2c31;
+    }
+    .hiring-apply h3 { margin: 0 0 12px; font-family: "Bitter", serif; font-size: 1.35rem; line-height: 1.15; }
+    .hiring-steps { display: grid; gap: 11px; margin: 0 0 20px; padding: 0; list-style: none; }
+    .hiring-steps li { display: grid; grid-template-columns: 29px 1fr; gap: 10px; align-items: start; font-weight: 600; font-size: .95rem; }
+    .hiring-btn {
+      display: block;
+      margin-top: auto;
+      padding: 14px 18px;
+      background: #102c37;
+      color: #fff;
+      border-radius: 10px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+    .hiring-btn:hover, .hiring-btn:focus-visible { filter: brightness(1.15); outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .hiring-note { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid rgba(16, 44, 55, .3); font-size: .88rem; font-weight: 700; }
+    @media (max-width: 760px) {
+      .hiring-card { grid-template-columns: 1fr; }
+      .hiring-main, .hiring-apply { padding: 26px 22px; }
+      .hiring-job { grid-template-columns: minmax(0, 1fr) auto; }
+      .hiring-job a { grid-column: 1 / -1; text-align: center; }
+    }
+
+    /* Employment application form */
+    .app-form-card {
+      margin-top: 22px;
+      padding: 34px 36px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 7px solid var(--yellow);
+      border-radius: 4px 36px 4px 36px;
+      box-shadow: var(--shadow);
+    }
+    .app-form-head h3 {
+      margin: 0 0 8px;
+      font-family: "Bitter", serif;
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+    }
+    .app-form-head p { margin: 0 0 22px; color: var(--muted); max-width: 720px; }
+    .app-form-head p strong { color: var(--ink); }
+    .app-requirements {
+      margin: 0 0 22px;
+      padding: 16px 18px;
+      background: color-mix(in srgb, var(--yellow) 32%, var(--surface));
+      border-left: 6px solid var(--yellow);
+    }
+    .app-requirements strong { display: block; margin-bottom: 6px; font-family: "Bitter", serif; font-size: 1.08rem; }
+    .app-requirements ul { display: grid; gap: 5px; margin: 0; padding-left: 20px; font-weight: 600; }
+    .app-requirements ul li::marker { color: var(--blue); }
+    .app-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+    .app-field { display: grid; gap: 7px; min-width: 0; }
+    .app-field.full { grid-column: 1 / -1; }
+    .app-field label { font-weight: 700; font-size: .94rem; }
+    .app-field label .req { color: var(--red); }
+    .app-field label .opt { color: var(--muted); font-weight: 500; font-size: .84rem; }
+    .app-field input,
+    .app-field select,
+    .app-field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: inherit;
+    }
+    .app-field textarea { min-height: 84px; resize: vertical; }
+    .app-field input:focus,
+    .app-field select:focus,
+    .app-field textarea:focus {
+      outline: 3px solid var(--cyan);
+      outline-offset: 1px;
+      border-color: var(--blue);
+    }
+    .app-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 22px;
+    }
+    .app-submit {
+      display: inline-block;
+      padding: 14px 24px;
+      background: var(--navy);
+      color: var(--bg);
+      border: 0;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 1rem;
+      text-decoration: none;
+      text-align: center;
+    }
+    .app-fallback { margin: 12px 0 0; font-size: .94rem; line-height: 1.55; color: var(--muted); }
+    .app-fallback a { color: var(--blue); font-weight: 800; text-underline-offset: 3px; }
+    .app-manual { margin-top: 16px; display: grid; gap: 8px; }
+    .app-manual[hidden] { display: none; }
+    .app-manual label { font-weight: 700; font-size: .94rem; }
+    .app-manual textarea {
+      width: 100%;
+      padding: 11px 13px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: inherit;
+    }
+    @media (prefers-color-scheme: dark) {
+      .app-submit { background: #d8f5fb; color: #0b2630; }
+    }
+    .app-submit:hover, .app-submit:focus-visible { filter: brightness(1.12); outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .app-copy {
+      padding: 13px 20px;
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .app-copy:hover, .app-copy:focus-visible { border-color: var(--blue); color: var(--blue); outline: none; }
+    .app-status { margin: 14px 0 0; font-weight: 700; min-height: 1.4em; }
+    .app-status.error { color: var(--red); }
+    .app-status.ok { color: var(--green); }
+    .app-fineprint { margin: 10px 0 0; color: var(--muted); font-size: .86rem; }
+    @media (max-width: 760px) {
+      .app-form-card { padding: 26px 22px; }
+      .app-grid { grid-template-columns: 1fr; }
+      .app-submit, .app-copy { width: 100%; text-align: center; }
+    }
+
+    /* Background check / clearances card */
+    .clearance-card {
+      margin-top: 22px;
+      padding: 34px 36px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 7px solid var(--green);
+      border-radius: 4px 36px 4px 36px;
+      box-shadow: var(--shadow);
+    }
+    .clearance-head h3 {
+      margin: 0 0 8px;
+      font-family: "Bitter", serif;
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+    }
+    .clearance-head p { margin: 0 0 6px; color: var(--muted); max-width: 760px; }
+    .clearance-head p strong { color: var(--ink); }
+    .clearance-safe {
+      margin: 14px 0 4px;
+      padding: 16px 18px;
+      background: color-mix(in srgb, var(--green) 14%, var(--surface));
+      border: 2px solid var(--green);
+      border-left: 8px solid var(--green);
+      font-size: .96rem;
+    }
+    .clearance-safe strong { display: block; margin-bottom: 4px; font-family: "Bitter", serif; font-size: 1.12rem; line-height: 1.3; }
+    .clearance-safe p { margin: 0; color: var(--muted); }
+    .clearance-list { display: grid; margin: 8px 0 0; padding: 0; list-style: none; }
+    .clearance-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 8px 16px;
+      align-items: center;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    .clearance-row strong { display: block; font-size: 1.03rem; }
+    .clearance-row small { display: block; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+    .clearance-fee {
+      font-family: "Bitter", serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .clearance-link {
+      padding: 10px 15px;
+      background: var(--navy);
+      color: var(--bg);
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: .9rem;
+      text-decoration: none;
+      white-space: nowrap;
+      text-align: center;
+    }
+    @media (prefers-color-scheme: dark) {
+      .clearance-link { background: #d8f5fb; color: #0b2630; }
+    }
+    .clearance-link:hover, .clearance-link:focus-visible { filter: brightness(1.13); outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .clearance-total {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding: 16px 18px;
+      background: color-mix(in srgb, var(--yellow) 32%, var(--surface));
+      border-left: 6px solid var(--yellow);
+    }
+    .clearance-total strong { font-family: "Bitter", serif; font-size: 1.15rem; }
+    .clearance-total span { font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
+    .clearance-next { margin: 16px 0 0; color: var(--muted); font-size: .94rem; }
+    .clearance-next strong { color: var(--ink); }
+    .clearance-next a { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
+    @media (max-width: 760px) {
+      .clearance-card { padding: 26px 22px; }
+      .clearance-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .clearance-link { grid-column: 1 / -1; }
+    }
+
+    .game-card {
+      margin-top: 22px;
+      padding: 38px 40px;
+      background: #0a0a0a;
+      color: #f5e9c8;
+      border: 2px solid var(--yellow);
+      border-radius: 4px 36px 4px 36px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .game-card h2 {
+      margin: 0 0 14px;
+      font-family: "Bitter", serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.4rem);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      color: var(--yellow);
+    }
+
+    .game-card p {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+      font-size: 1.05rem;
+    }
+
+    .game-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 15px 40px;
+      background: var(--yellow);
+      color: #0a0a0a;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-decoration: none;
+    }
+    .game-btn:hover, .game-btn:focus-visible { filter: brightness(1.1); outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+    .game-copyright {
+      margin: 18px 0 0;
+      color: color-mix(in srgb, #f5e9c8 62%, transparent);
+      font-size: .82rem;
+    }
+
+    @media (max-width: 760px) {
+      .game-card { padding: 28px 22px; }
+    }
+
+    /* Game Portal */
+    .portal {
+      margin-top: 22px;
+      padding: 34px 32px 30px;
+      background: #0a1116;
+      color: #eef6f3;
+      border: 2px solid #172c35;
+      border-top: 6px solid var(--yellow);
+      border-radius: 6px 28px 6px 28px;
+      box-shadow: var(--shadow);
+    }
+    @media (prefers-color-scheme: dark) {
+      .portal { background: #0d1a20; border-color: #2b4a55; border-top-color: var(--yellow); }
+    }
+    .portal-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: end;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(255,255,255,.16);
+    }
+    .portal-eyebrow {
+      margin: 0 0 8px;
+      color: var(--yellow);
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-size: .78rem;
+    }
+    .portal-head h2 {
+      margin: 0;
+      font-family: "Bitter", serif;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1;
+      letter-spacing: -.02em;
+      color: #fff;
+    }
+    .portal-head p.lead {
+      margin: 10px 0 0;
+      max-width: 560px;
+      color: rgba(238,246,243,.78);
+      line-height: 1.55;
+    }
+    .portal-count {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .portal-count strong {
+      display: block;
+      font-family: "Bitter", serif;
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--yellow);
+    }
+    .portal-count span { color: rgba(238,246,243,.7); font-size: .86rem; font-weight: 700; }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .portal-game {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      background: #13242c;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 14px 4px 14px 4px;
+    }
+    .portal-game.featured { border-color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow); }
+    .portal-art {
+      position: relative;
+      height: 148px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .portal-art svg { width: 92px; height: 92px; position: relative; z-index: 1; }
+    .art-defender { background: radial-gradient(circle at 20% 25%, #fff 1.2px, transparent 1.6px), radial-gradient(circle at 78% 18%, #fff 1px, transparent 1.4px), radial-gradient(circle at 62% 72%, #7ddff2 1.2px, transparent 1.6px), radial-gradient(circle at 34% 78%, #fff 1px, transparent 1.4px), linear-gradient(160deg, #0b2440 0%, #0a3a52 55%, #0f5a63 100%); }
+    .art-brawler { background: linear-gradient(180deg, #2a1215 0%, #6b2418 52%, #c65a1e 100%); }
+    .art-brawler::after, .art-fight::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34px;
+      background: repeating-linear-gradient(90deg, rgba(0,0,0,.45) 0 18px, rgba(0,0,0,.2) 18px 36px);
+      border-top: 3px solid rgba(255,210,90,.7);
+    }
+    .art-fight { background: linear-gradient(160deg, #111 0%, #2b2200 58%, #5c4700 100%); }
+    .portal-badge {
+      position: absolute; z-index: 2; top: 12px; left: 12px;
+      padding: 5px 9px; background: var(--yellow); color: #111;
+      border-radius: 999px; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .portal-badge.alt { background: #fff; }
+    .portal-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 22px; }
+    .portal-genre { margin: 0 0 6px; color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .portal-body h3 { margin: 0 0 9px; font-family: "Bitter", serif; font-size: 1.38rem; line-height: 1.12; color: #fff; }
+    .portal-body p.desc { margin: 0 0 14px; color: rgba(238,246,243,.78); line-height: 1.55; font-size: .96rem; }
+    .portal-meta { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 18px; padding: 0; list-style: none; }
+    .portal-meta li { padding: 5px 8px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; font-size: .76rem; font-weight: 700; color: rgba(238,246,243,.88); }
+    .portal-play {
+      margin-top: auto;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 16px; background: var(--yellow); color: #0a0a0a;
+      border-radius: 9px; font-weight: 800; letter-spacing: .04em; text-decoration: none; text-align: center;
+    }
+    .portal-play:hover, .portal-play:focus-visible { filter: brightness(1.08); outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .portal-foot { margin: 18px 0 0; text-align: center; color: rgba(238,246,243,.55); font-size: .82rem; }
+    .portal-v2 { display: inline-block; margin-left: 10px; padding: 4px 10px; background: var(--green); color: #fff; border-radius: 999px; font-family: "IBM Plex Sans", sans-serif; font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; vertical-align: middle; }
+    button.portal-play { width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 800; letter-spacing: .04em; }
+    .portal-full { display: block; margin-top: 9px; text-align: center; color: rgba(238,246,243,.62); font-size: .84rem; font-weight: 700; text-underline-offset: 3px; }
+    .portal-full:hover, .portal-full:focus-visible { color: #fff; outline: none; }
+
+    /* In-page game stage (upgraded games) */
+    .stage { margin-top: 20px; overflow: hidden; background: #05090c; border: 1px solid rgba(255,255,255,.16); border-radius: 14px 4px 14px 4px; }
+    .stage[hidden] { display: none; }
+    .stage-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 14px 16px; background: #0d1a20; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .stage-title { margin: 0; font-family: "Bitter", serif; font-size: 1.18rem; line-height: 1.15; color: #fff; }
+    .stage-title small { display: block; font-family: "IBM Plex Sans", sans-serif; font-size: .74rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--yellow); }
+    .stage-hud { display: flex; flex-wrap: wrap; gap: 7px; }
+    .stage-hud span { padding: 5px 10px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.13); border-radius: 999px; font-size: .8rem; font-weight: 800; color: #eef6f3; white-space: nowrap; }
+    .stage-tools { display: flex; flex-wrap: wrap; gap: 7px; }
+    .stage-tool { padding: 8px 12px; background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; font-weight: 800; font-size: .85rem; cursor: pointer; }
+    .stage-tool:hover, .stage-tool:focus-visible { background: rgba(255,255,255,.2); outline: 3px solid var(--cyan); outline-offset: 1px; }
+    .stage-screen { position: relative; background: #020608; }
+    .stage-screen canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; touch-action: none; }
+    .stage-overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(2,8,11,.8); text-align: center; }
+    .stage-overlay[hidden] { display: none; }
+    .stage-overlay h3 { margin: 0 0 8px; font-family: "Bitter", serif; font-size: clamp(1.45rem, 4vw, 2.25rem); line-height: 1.1; color: #fff; }
+    .stage-overlay p { margin: 0 auto 16px; max-width: 500px; color: rgba(238,246,243,.86); line-height: 1.55; }
+    .stage-start { padding: 14px 34px; background: var(--yellow); color: #0a0a0a; border: 0; border-radius: 10px; font-size: 1.05rem; font-weight: 800; letter-spacing: .05em; cursor: pointer; }
+    .stage-start:hover, .stage-start:focus-visible { filter: brightness(1.08); outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .touch-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; padding: 12px 16px 16px; background: #0d1a20; }
+    .touch-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .touch-btn { min-width: 52px; min-height: 52px; padding: 10px 13px; background: #1a303a; color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 12px; font-size: .95rem; font-weight: 800; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; }
+    .touch-btn:active { background: var(--yellow); color: #0a0a0a; }
+    .touch-btn.wide { min-width: 78px; }
+    .stage-help { margin: 0; padding: 12px 16px 14px; background: #0d1a20; border-top: 1px solid rgba(255,255,255,.1); color: rgba(238,246,243,.74); font-size: .88rem; line-height: 1.55; }
+    .stage-help strong { color: #fff; }
+    @media (max-width: 650px) {
+      .stage-bar { padding: 12px; }
+      .touch-btn { min-width: 47px; min-height: 50px; padding: 8px 10px; font-size: .88rem; }
+    }
+    @media (max-width: 900px) { .portal-grid { grid-template-columns: 1fr; } .portal-art { height: 132px; } }
+    @media (max-width: 650px) {
+      .portal { padding: 24px 18px 22px; }
+      .portal-head { grid-template-columns: 1fr; }
+      .portal-count { text-align: left; display: flex; align-items: baseline; gap: 9px; }
+      .portal-count strong { font-size: 2rem; }
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      min-height: 142px;
+      padding: 22px;
+      background: var(--surface);
+      border-top: 7px solid var(--blue);
+      box-shadow: var(--shadow);
+    }
+    .stat:nth-child(2) { border-color: var(--yellow); }
+    .stat:nth-child(3) { border-color: var(--orange); }
+    .stat:nth-child(4) { border-color: var(--green); }
+    .stat strong {
+      display: block;
+      font-family: "Bitter", serif;
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+    .stat span { display: block; margin-top: 10px; color: var(--muted); }
+
+    .downloads {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .download {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      min-width: 0;
+      padding: 17px;
+      background: var(--surface-soft);
+      text-decoration: none;
+      border-radius: 8px 18px 8px 8px;
+    }
+    .download:hover, .download:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .download svg { width: 38px; color: var(--blue); }
+    .download strong { display: block; }
+    .download small { display: block; color: var(--muted); }
+    .download .arrow { font-size: 1.3rem; }
+
+    .ops-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: 22px;
+    }
+
+    .panel {
+      padding: 26px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg) 6px var(--radius-lg) 6px;
+    }
+
+    .panel h3 {
+      font-family: "Bitter", serif;
+      font-size: 1.3rem;
+    }
+
+    .inventory-list, .rate-list {
+      display: grid;
+      gap: 0;
+      padding: 0;
+      margin: 14px 0 0;
+      list-style: none;
+    }
+
+    .inventory-list li, .rate-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      min-width: 0;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .inventory-list li:last-child, .rate-row:last-child { border-bottom: 0; }
+    .inventory-list strong, .rate-row strong { display: block; }
+    .inventory-list small { display: block; color: var(--muted); }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      padding: 5px 9px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      border-radius: 999px;
+      font-size: .79rem;
+      font-weight: 700;
+    }
+    .status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--orange);
+      border-radius: 50%;
+    }
+    .status.research::before { background: var(--blue); }
+
+    .rate-row .market {
+      color: var(--blue);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pricing-callout {
+      margin-top: 17px;
+      padding: 17px;
+      background: color-mix(in srgb, var(--yellow) 32%, var(--surface));
+      border-left: 6px solid var(--yellow);
+    }
+    .pricing-callout strong { display: block; }
+    .pricing-callout p { margin: 3px 0 0; color: var(--muted); }
+
+    .request-online-wrap { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .request-online-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 28px;
+      background: var(--navy);
+      color: var(--bg);
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .request-online-btn:hover, .request-online-btn:focus-visible { filter: brightness(1.12); outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+    .pay-here-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 28px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+    .pay-here-btn:hover, .pay-here-btn:focus-visible { filter: brightness(1.1); outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .section-nav a.pay-here-btn {
+      background: var(--green);
+      color: #fff;
+      padding: 10px 7px;
+      font-size: .84rem;
+      box-shadow: none;
+    }
+    .section-nav a.pay-here-btn:hover, .section-nav a.pay-here-btn:focus-visible { background: var(--green); color: #fff; filter: brightness(1.1); }
+    .cart-panel .pay-here-btn.cart-pay-here {
+      display: flex;
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 16px;
+      border-radius: 7px;
+      font-size: 1rem;
+      box-shadow: none;
+      text-align: center;
+    }
+    @media (prefers-color-scheme: dark) {
+      .pay-here-btn, .section-nav a.pay-here-btn, .section-nav a.pay-here-btn:hover, .section-nav a.pay-here-btn:focus-visible { color: #0b2630; }
+    }
+    @media (max-width: 760px) {
+      .request-online-wrap { display: block; }
+      .request-online-btn { width: 100%; text-align: center; }
+      .request-online-wrap .pay-here-btn { width: 100%; margin-top: 10px; text-align: center; }
+    }
+
+    /* Section photos, trust strip, how-it-works, FAQ */
+    .section-photo { margin: 0 0 18px; }
+    .section-photo img {
+      width: 100%;
+      height: clamp(230px, 36vw, 430px);
+      object-fit: cover;
+      border-radius: 4px 36px 4px 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .cleaning-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+    .cleaning-gallery img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 5px 18px 5px 18px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 900px) {
+      .cleaning-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .cleaning-gallery { grid-template-columns: 1fr; }
+    }
+
+    .job-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+    .job-gallery img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 5px 18px 5px 18px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 560px) {
+      .job-gallery { grid-template-columns: 1fr; }
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .trust-strip li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 16px 17px;
+      background: var(--surface);
+      border-top: 5px solid var(--blue);
+      box-shadow: var(--shadow);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .trust-strip li:nth-child(2) { border-color: var(--yellow); }
+    .trust-strip li:nth-child(3) { border-color: var(--green); }
+    .trust-strip li::before {
+      content: "✓";
+      display: grid;
+      place-items: center;
+      width: 22px;
+      aspect-ratio: 1;
+      margin-top: 1px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 50%;
+      font-size: .75rem;
+      font-weight: 800;
+    }
+
+    .how-it-works {
+      margin-top: 16px;
+      padding: 26px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg) 6px var(--radius-lg) 6px;
+    }
+    .how-it-works h3 { margin-bottom: 6px; font-family: "Bitter", serif; font-size: 1.3rem; }
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .how-steps li { display: grid; grid-template-columns: 29px 1fr; gap: 10px; align-items: start; font-weight: 600; line-height: 1.5; }
+    .how-steps a { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item .detail-body p { margin: 0; }
+    .faq-item .detail-body a { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .section-photo img { height: 220px; border-radius: 3px 26px 3px 26px; }
+      .trust-strip { grid-template-columns: 1fr; }
+      .how-steps { grid-template-columns: 1fr; }
+      .how-it-works { padding: 21px; }
+    }
+
+    .eligibility-alert {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 11px;
+      align-items: start;
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: color-mix(in srgb, var(--red) 12%, var(--surface));
+      border: 2px solid var(--red);
+      color: var(--ink);
+    }
+    .eligibility-alert svg { width: 28px; color: var(--red); }
+    .eligibility-alert strong { display: block; color: var(--red); }
+    .eligibility-alert p { margin: 2px 0 0; color: var(--muted); }
+
+    .package-section {
+      margin-top: 22px;
+    }
+    .package-section > h3 {
+      margin-bottom: 14px;
+      font-family: "Bitter", serif;
+      font-size: 1.45rem;
+    }
+    .package-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .package {
+      min-width: 0;
+      padding: 20px;
+      background: var(--surface);
+      border-top: 6px solid var(--blue);
+      box-shadow: var(--shadow);
+    }
+    .package:nth-child(2) { border-color: var(--orange); }
+    .package:nth-child(3) { border-color: var(--green); }
+    .package:nth-child(4) { border-color: var(--cyan); }
+    .package h4 {
+      margin: 0 0 8px;
+      font-family: "Bitter", serif;
+      font-size: 1.08rem;
+    }
+    .package-price {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--blue);
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .package p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .booking-terms {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, .95fr);
+      gap: 16px 24px;
+      margin-top: 16px;
+      padding: 20px;
+      background: color-mix(in srgb, var(--yellow) 32%, var(--surface));
+      border-left: 6px solid var(--yellow);
+    }
+    .booking-terms h4 {
+      margin: 0 0 8px;
+      font-family: "Bitter", serif;
+      font-size: 1.05rem;
+    }
+    .booking-term-list {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-weight: 700;
+    }
+    .cancellation-policy {
+      padding: 15px 17px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--yellow) 70%, var(--line));
+    }
+    .cancellation-policy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .cancellation-policy p + p { margin-top: 7px; }
+    .cancellation-policy strong { color: var(--ink); }
+    .booking-terms a { color: var(--blue); text-underline-offset: 3px; }
+
+    .includes-list {
+      display: grid;
+      gap: 0;
+      padding: 0;
+      margin: 14px 0 0;
+      list-style: none;
+    }
+    .includes-list li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-weight: 600;
+    }
+    .includes-list li:last-child { border-bottom: 0; }
+    .includes-list li::before {
+      content: "✓";
+      display: grid;
+      place-items: center;
+      width: 22px;
+      aspect-ratio: 1;
+      background: var(--green);
+      color: #fff;
+      border-radius: 50%;
+      font-size: .75rem;
+      font-weight: 800;
+    }
+
+    .source-note {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .sourcing-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+      gap: 20px;
+    }
+
+    .supplier-stack { display: grid; gap: 10px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 5px 17px 5px 17px;
+    }
+    summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 18px 20px;
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.35rem; color: var(--blue); }
+    details[open] summary::after { content: "−"; }
+    .detail-body { padding: 0 20px 20px; color: var(--muted); }
+    .detail-body p { margin-bottom: 12px; }
+    .detail-body a, .text-link {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .affiliate-card {
+      align-self: start;
+      padding: 25px;
+      background: var(--navy);
+      color: var(--bg);
+      border-radius: 32px 5px 32px 5px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .affiliate-card { background: #d8f5fb; color: #0b2630; }
+    }
+    .affiliate-card h3 { font-family: "Bitter", serif; font-size: 1.35rem; }
+    .affiliate-list { margin: 18px 0 0; padding: 0; list-style: none; }
+    .affiliate-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    }
+    .affiliate-list a { font-weight: 700; }
+    .affiliate-list small { display: block; opacity: .75; }
+    .commission { color: var(--yellow); font-weight: 800; }
+    @media (prefers-color-scheme: dark) { .commission { color: #9a6400; } }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, .55fr);
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 30px;
+    }
+
+    .checkout-catalog {
+      min-width: 0;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg) 6px var(--radius-lg) 6px;
+    }
+
+    .checkout-catalog h3,
+    .cart-panel h3 {
+      margin-bottom: 6px;
+      font-family: "Bitter", serif;
+      font-size: 1.35rem;
+    }
+
+    .catalog-intro {
+      margin-bottom: 18px;
+      color: var(--muted);
+    }
+
+    .product-group + .product-group { margin-top: 22px; }
+    .product-group h4 {
+      margin: 0 0 7px;
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .product-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto 70px auto;
+      gap: 12px;
+      align-items: center;
+      min-width: 0;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .product-name strong { display: block; }
+    .product-name small { display: block; margin-top: 2px; color: var(--muted); }
+    .product-feature {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      min-width: 0;
+    }
+    .product-feature img {
+      width: 120px;
+      height: 86px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    .product-price {
+      color: var(--blue);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .product-qty {
+      width: 70px;
+      min-height: 42px;
+      padding: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .add-cart-btn,
+    .cart-step,
+    .cart-remove {
+      border: 0;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .add-cart-btn {
+      min-height: 42px;
+      padding: 9px 13px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 7px;
+    }
+    .add-cart-btn:hover,
+    .add-cart-btn:focus-visible {
+      background: var(--blue);
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .cart-panel {
+      position: sticky;
+      top: 92px;
+      padding: 24px;
+      background: var(--navy);
+      color: var(--bg);
+      border-radius: 6px 28px 6px 28px;
+      box-shadow: var(--shadow);
+    }
+    @media (prefers-color-scheme: dark) {
+      .cart-panel { background: #d8f5fb; color: #0b2630; }
+    }
+
+    .cart-count {
+      margin-bottom: 18px;
+      color: color-mix(in srgb, currentColor 72%, transparent);
+      font-size: .9rem;
+    }
+
+    .cart-empty {
+      margin: 0;
+      padding: 18px 0;
+      border-block: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+      color: color-mix(in srgb, currentColor 72%, transparent);
+    }
+
+    .cart-items { display: grid; }
+    .cart-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px 12px;
+      padding: 14px 0;
+      border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    }
+    .cart-item:first-child { border-top: 0; }
+    .cart-item-name { font-weight: 700; }
+    .cart-item-price { white-space: nowrap; font-weight: 800; }
+    .cart-item-controls { display: flex; gap: 7px; align-items: center; }
+    .cart-step {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      background: color-mix(in srgb, currentColor 12%, transparent);
+      color: inherit;
+      border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+      border-radius: 50%;
+    }
+    .cart-quantity { min-width: 20px; text-align: center; font-weight: 800; }
+    .cart-remove {
+      justify-self: end;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      opacity: .75;
+    }
+
+    .cart-delivery {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 13px 0 0;
+      font-weight: 700;
+    }
+    .cart-delivery[hidden] { display: none; }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 4px;
+      padding: 17px 0;
+      border-block: 2px solid color-mix(in srgb, currentColor 35%, transparent);
+      font-family: "Bitter", serif;
+      font-size: 1.25rem;
+    }
+
+    .cart-notes {
+      display: grid;
+      gap: 8px;
+      margin: 16px 0;
+      padding: 0;
+      list-style: none;
+      font-size: .88rem;
+    }
+    .cart-notes li {
+      position: relative;
+      padding-left: 16px;
+    }
+    .cart-notes li::before {
+      content: "";
+      position: absolute;
+      top: .62em;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      background: var(--yellow);
+      border-radius: 50%;
+    }
+
+    .paypal-checkout {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--yellow);
+      color: #172a32;
+      border-radius: 7px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .paypal-checkout:hover,
+    .paypal-checkout:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .paypal-checkout[aria-disabled="true"] {
+      background: color-mix(in srgb, currentColor 16%, transparent);
+      color: color-mix(in srgb, currentColor 60%, transparent);
+      cursor: not-allowed;
+    }
+    .paypal-note {
+      margin: 10px 0 0;
+      color: color-mix(in srgb, currentColor 70%, transparent);
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    .business-model {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .business-model article {
+      padding: 19px 21px;
+      background: var(--surface-soft);
+      border-top: 5px solid var(--blue);
+    }
+
+    .business-model article:last-child { border-color: var(--orange); }
+    .business-model strong {
+      display: block;
+      margin-bottom: 4px;
+      font-family: "Bitter", serif;
+      font-size: 1.05rem;
+    }
+    .business-model p { margin: 0; color: var(--muted); }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .shop-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 245px;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 5px 20px 5px 20px;
+    }
+
+    .shop-card:nth-child(2) { border-radius: 20px 5px 20px 5px; }
+    .shop-card:nth-child(3) { border-radius: 20px 5px 20px 5px; }
+    .amazon-shop-card { grid-column: 1 / -1; }
+    .shop-card h3 {
+      margin-bottom: 7px;
+      font-family: "Bitter", serif;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+    .shop-partner {
+      margin-bottom: 13px;
+      color: var(--blue);
+      font-size: .86rem;
+      font-weight: 800;
+    }
+    .shop-card p { color: var(--muted); }
+    .amazon-product-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 22px;
+      margin: 4px 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+    .amazon-product-list li {
+      min-width: 0;
+      border-top: 1px solid var(--line);
+    }
+    .amazon-product-list a {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 13px 0;
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1.35;
+      text-decoration-color: var(--cyan);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    .amazon-product-list a::after {
+      content: "↗";
+      flex: none;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .amazon-product-list a:hover,
+    .amazon-product-list a:focus-visible {
+      color: var(--blue);
+      outline: none;
+    }
+    .shop-shipping {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: .87rem;
+      font-weight: 700;
+    }
+    .shop-shipping::before {
+      content: "";
+      flex: none;
+      width: 9px;
+      height: 9px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+    .shop-button {
+      align-self: flex-start;
+      margin-top: 15px;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .shop-button:hover, .shop-button:focus-visible {
+      background: var(--blue);
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
+    .affiliate-disclosure {
+      scroll-margin-top: 84px;
+      margin: 16px 0 0;
+      padding: 16px 18px;
+      background: color-mix(in srgb, var(--yellow) 28%, var(--surface));
+      border-left: 6px solid var(--yellow);
+    }
+    .affiliate-disclosure p { margin: 0; }
+    .affiliate-disclosure p + p { margin-top: 5px; color: var(--muted); font-size: .88rem; }
+    #partner-links-pending:target { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+    .vendor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .vendor-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 190px;
+      padding: 23px;
+      background: var(--surface);
+      border-top: 6px solid var(--blue);
+      box-shadow: var(--shadow);
+    }
+    .vendor-card:nth-child(2) { border-color: var(--orange); }
+    .vendor-card:nth-child(3) { border-color: var(--green); }
+    .vendor-card h3 {
+      margin-bottom: 10px;
+      font-family: "Bitter", serif;
+      font-size: 1.3rem;
+    }
+    .vendor-card > p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+    .vendor-invite {
+      margin-top: auto;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    .vendor-invite a {
+      color: var(--blue);
+      text-underline-offset: 3px;
+    }
+    .styling-addons {
+      display: grid;
+      grid-template-columns: minmax(180px, .42fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+      margin-top: 18px;
+      padding: 22px 24px;
+      background: var(--surface-soft);
+      border-left: 6px solid var(--cyan);
+    }
+    .styling-addons h3 {
+      margin: 0;
+      font-family: "Bitter", serif;
+      font-size: 1.25rem;
+    }
+    .styling-addons p { margin: 0; color: var(--muted); }
+    .styling-addons strong { color: var(--ink); }
+
+    .marketing-grid {
+      display: grid;
+      grid-template-columns: minmax(250px, .65fr) minmax(0, 1.35fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .phone-prep {
+      position: sticky;
+      top: 92px;
+      padding: 26px;
+      background: var(--cyan);
+      color: #092b33;
+      border-radius: 4px 30px 4px 30px;
+    }
+    .phone-prep h3 { font-family: "Bitter", serif; font-size: 1.35rem; }
+    .phone-prep label { display: block; margin-bottom: 7px; font-weight: 700; }
+    .phone-prep input {
+      width: 100%;
+      padding: 13px 14px;
+      background: #fff;
+      color: #102c37;
+      border: 2px solid #0b3447;
+      border-radius: 5px;
+      outline: none;
+    }
+    .phone-prep input:focus { box-shadow: 0 0 0 4px rgba(255,255,255,.45); }
+    .phone-prep p { margin: 10px 0 0; font-size: .84rem; }
+    .phone-prep a { font-weight: 700; text-underline-offset: 3px; }
+
+    .post-stack { display: grid; gap: 16px; }
+    .post-card {
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px 4px 16px 4px;
+    }
+    .post-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 13px;
+    }
+    .post-top h3 { margin: 0; font-size: 1rem; }
+    .copy-btn {
+      flex: none;
+      padding: 8px 13px;
+      background: var(--ink);
+      color: var(--bg);
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .copy-btn:hover, .copy-btn:focus-visible { background: var(--blue); outline: none; }
+    .post-text { margin: 0; white-space: pre-wrap; color: var(--muted); }
+
+    .flyer-status {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 13px;
+      align-items: start;
+      margin-top: 17px;
+      padding: 18px;
+      background: var(--surface-soft);
+      border-radius: 5px 18px 5px 18px;
+    }
+    .flyer-status svg { width: 42px; color: var(--orange); }
+    .flyer-status strong { display: block; }
+    .flyer-status p { margin: 3px 0 0; color: var(--muted); font-size: .88rem; }
+
+    .flyer-gallery {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .flyer-thumb {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 0;
+      overflow: hidden;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 5px 18px 5px 18px;
+      cursor: zoom-in;
+      text-align: left;
+    }
+    .flyer-thumb img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: contain;
+      object-position: center;
+      background: var(--surface-soft);
+    }
+    .flyer-thumb span {
+      display: block;
+      padding: 12px 13px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .flyer-thumb:hover,
+    .flyer-thumb:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .lightbox[hidden] { display: none; }
+    .lightbox {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 26px;
+      background: rgba(3, 15, 20, .86);
+    }
+    .lightbox-dialog {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: min(820px, 100%);
+      max-height: calc(100dvh - 52px);
+      overflow: hidden;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 6px 24px 6px 24px;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, .48);
+    }
+    .lightbox-image-wrap {
+      display: grid;
+      place-items: center;
+      min-height: 0;
+      overflow: auto;
+      background: #07151b;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: calc(100dvh - 150px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .lightbox-caption {
+      margin: 0;
+      padding: 15px 64px 17px 18px;
+      color: var(--muted);
+    }
+    .lightbox-close {
+      position: absolute;
+      z-index: 1;
+      right: 12px;
+      bottom: 10px;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      background: var(--ink);
+      color: var(--bg);
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    .lightbox-close:hover,
+    .lightbox-close:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+    body.lightbox-open { overflow: hidden; }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: roadmap;
+    }
+    .roadmap li {
+      position: relative;
+      min-height: 180px;
+      padding: 58px 22px 22px;
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      counter-increment: roadmap;
+    }
+    .roadmap li:last-child { border-right: 0; }
+    .roadmap li::before {
+      content: counter(roadmap, decimal-leading-zero);
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      color: var(--blue);
+      font-family: "Bitter", serif;
+      font-weight: 700;
+    }
+    .roadmap strong { display: block; margin-bottom: 7px; }
+    .roadmap span { color: var(--muted); font-size: .9rem; }
+
+    footer {
+      display: flex;
+      gap: 18px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 50;
+      right: 20px;
+      bottom: 20px;
+      transform: translateY(24px);
+      padding: 12px 16px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+      box-shadow: var(--shadow);
+      font-weight: 700;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-main { min-height: auto; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .downloads { grid-template-columns: 1fr; }
+      .ops-grid, .sourcing-layout, .marketing-grid, .checkout-layout { grid-template-columns: 1fr; }
+      .shop-grid, .vendor-grid { grid-template-columns: 1fr; }
+      .flyer-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cart-panel { position: static; }
+      .styling-addons { grid-template-columns: 1fr; gap: 8px; }
+      .phone-prep { position: static; }
+      .package-grid { grid-template-columns: repeat(2, 1fr); }
+      .roadmap { grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); }
+      .roadmap li { border: 0; }
+    }
+
+    @media (max-width: 650px) {
+      .shell { width: min(100% - 24px, 1180px); padding-top: 18px; }
+      .hero-main { padding: 28px 23px 34px; border-radius: 3px 26px 3px 26px; }
+      .hero-main::after { width: 220px; height: 160px; right: -85px; bottom: -80px; }
+      h1 { font-size: clamp(2.25rem, 13vw, 3.6rem); }
+      .tagline { max-width: 88%; font-size: .9rem; }
+      .next-card { padding: 23px; }
+      .section-nav { top: 4px; margin-bottom: 34px; padding: 6px; }
+      .section-nav { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .section-nav a { padding: 9px 5px; font-size: .72rem; }
+      .section-nav a:nth-child(4), .section-nav a:nth-child(5) { grid-column: span 1; }
+      .section { margin-top: 46px; }
+      .hero { margin-top: 46px; }
+      .section-heading { grid-template-columns: 1fr; gap: 10px; }
+      .business-model { grid-template-columns: 1fr; }
+      .checkout-catalog, .cart-panel { padding: 20px; }
+      .product-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 12px;
+      }
+      .product-qty { width: 100%; }
+      .add-cart-btn { width: 100%; }
+      .shop-card { min-height: 0; }
+      .amazon-product-list { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .stat { min-height: 120px; padding: 17px; }
+      .stat strong { font-size: 1.65rem; }
+      .stat span { font-size: .84rem; }
+      .panel, .affiliate-card, .phone-prep { padding: 21px; }
+      .inventory-list li, .rate-row { align-items: start; }
+      .rate-row { grid-template-columns: 1fr; gap: 4px; }
+      .rate-row .market { white-space: normal; }
+      .clearance-total span { white-space: normal; }
+      summary { padding: 16px; }
+      .detail-body { padding: 0 16px 17px; }
+      .post-top { align-items: flex-start; }
+      .flyer-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .flyer-thumb span { padding: 10px; font-size: .84rem; }
+      .lightbox { padding: 12px; }
+      .lightbox-dialog { max-height: calc(100dvh - 24px); }
+      .lightbox img { max-height: calc(100dvh - 134px); }
+      .package-grid { grid-template-columns: 1fr; }
+      .booking-terms { grid-template-columns: 1fr; gap: 14px; padding: 17px; }
+      .roadmap { grid-template-columns: 1fr; }
+      .roadmap li { min-height: 145px; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .toast { transition: none; }
+    }
+
+    @media print {
+      .section-nav, .copy-btn, .phone-prep { display: none !important; }
+      .shell { width: 100%; padding: 0; }
+      .hero-main, .next-card, .affiliate-card { color: #102c37; background: #fff; box-shadow: none; border: 1px solid #999; }
+      .hero-main::after { display: none; }
+      .section, footer { break-inside: avoid; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="section-nav" aria-label="Hub sections">
+      <a class="pay-here-btn" href="https://www.paypal.com/paypalme/5SCQLZAT75HTY" target="_blank" rel="noopener noreferrer">PayPal</a>
+      <a href="#cleaning">Cleaning</a>
+      <a href="#commercial-cleaning">Commercial Cleaning</a>
+      <a href="#junk-removal">Junk Removal</a>
+      <a href="#snow-removal">Snow</a>
+      <a href="#overview">Overview</a>
+      <a href="#operations">Rentals</a>
+      <a href="#jobs">Now Hiring</a>
+      <a href="#shop">Shop</a>
+      <a href="#faq">FAQ</a>
+      <a href="#vendors">Vendors</a>
+      <a href="#sourcing">Sourcing</a>
+      <a href="#marketing">Marketing</a>
+      <a href="#games">🎮 Games</a>
+    </nav>
+
+    <div class="cleaning-block">
+    <section class="section" id="cleaning" aria-labelledby="cleaning-title">
+      <figure class="section-photo">
+        <img src="assets/cleaning-kitchen-action.webp" alt="Skyline cleaner wiping down a kitchen counter" width="1920" height="1280" loading="lazy" />
+      </figure>
+
+      <div class="section-heading">
+        <h2 id="cleaning-title">Skyline Home and Commercial Cleaning</h2>
+        <p>Residential cleaning for homes across Delaware County, Philadelphia, South Jersey, and Delaware. One-time cleans or a regular weekly or biweekly plan — same Skyline phone and email, same local service.</p>
+      </div>
+
+      <ul class="trust-strip" aria-label="Why book with Skyline Home and Commercial Cleaning">
+        <li>Insured — $1M/$2M general liability coverage</li>
+        <li>Background-checked crew</li>
+        <li>Serving Delaware County, Philadelphia, South Jersey &amp; Delaware</li>
+      </ul>
+
+      <div class="cleaning-gallery" aria-label="Skyline cleaners at work">
+        <img src="assets/cleaning-action-vacuum.webp" alt="Skyline cleaner vacuuming a living room" width="1920" height="1280" loading="lazy" />
+        <img src="assets/cleaning-action-mop.webp" alt="Skyline cleaner mopping a kitchen floor" width="1920" height="1280" loading="lazy" />
+        <img src="assets/cleaning-action-bathroom.webp" alt="Skyline cleaner wiping a bathroom mirror" width="1920" height="1280" loading="lazy" />
+        <img src="assets/cleaning-action-dusting.webp" alt="Skyline cleaner dusting shelves" width="1920" height="1280" loading="lazy" />
+      </div>
+
+      <div class="package-grid" aria-label="Standard cleaning rates by home size">
+        <article class="package"><h4>1 Bedroom</h4><span class="package-price">From $160</span><p>Standard clean, priced by the home</p></article>
+        <article class="package"><h4>2 Bedrooms</h4><span class="package-price">From $200</span><p>Standard clean, priced by the home</p></article>
+        <article class="package"><h4>3 Bedrooms</h4><span class="package-price">From $250</span><p>Standard clean, priced by the home</p></article>
+        <article class="package"><h4>4+ Bedrooms</h4><span class="package-price">From $325</span><p>Standard clean, priced by the home</p></article>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>Deep cleans, move cleans &amp; recurring plans</h3>
+        <div class="rate-list">
+          <div class="rate-row"><strong>Deep clean — 1 bedroom</strong><span class="market">$285</span></div>
+          <div class="rate-row"><strong>Deep clean — 2 bedrooms</strong><span class="market">$305</span></div>
+          <div class="rate-row"><strong>Deep clean — 3 bedrooms</strong><span class="market">$375</span></div>
+          <div class="rate-row"><strong>Deep clean — 4+ bedrooms</strong><span class="market">$485</span></div>
+          <div class="rate-row"><strong>Move-in / move-out clean</strong><span class="market">Apartment $350 · House $465</span></div>
+          <div class="rate-row"><strong>Weekly &amp; biweekly plans</strong><span class="market">Regular rate · ask for a quote</span></div>
+          <div class="rate-row"><strong>Floor Stripping &amp; Sealing</strong><span class="market">Ask for a quote</span></div>
+        </div>
+        <div class="pricing-callout">
+          <strong>Book a clean: <a href="mailto:info@skylineeventrentals.org">email info@skylineeventrentals.org</a></strong>
+          <p>Insured — $1M/$2M general liability coverage, effective November 10, 2026.</p>
+          <p><strong>Payment options:</strong> <a href="https://www.paypal.com/paypalme/5SCQLZAT75HTY" target="_blank" rel="noopener noreferrer">PayPal</a></p>
+          <p>Skyline Home and Commercial Cleaning serves homes in Delaware County, Philadelphia, South Jersey, and Delaware. Rates above are starting prices; your exact quote is confirmed when you book.</p>
+        </div>
+      </div>
+      <div class="how-it-works" aria-labelledby="how-it-works-title">
+        <h3 id="how-it-works-title">How it works</h3>
+        <ol class="how-steps">
+          <li><span class="num" aria-hidden="true">1</span><span>Send a request — use the Request a Cleaning Online button below</span></li>
+          <li><span class="num" aria-hidden="true">2</span><span>We schedule your clean at a time that works for you</span></li>
+          <li><span class="num" aria-hidden="true">3</span><span>Pay easily by PayPal or Cash App</span></li>
+        </ol>
+      </div>
+      <div class="request-online-wrap">
+        <a class="request-online-btn" href="https://book.fieldvibe.com/skyline-home-and-commercial-cleaning" target="_blank" rel="noopener noreferrer">Request a Cleaning Online</a>
+      </div>
+    </section>
+
+    <section class="section" id="commercial-cleaning" aria-labelledby="commercial-cleaning-title">
+      <div class="section-heading">
+        <h2 id="commercial-cleaning-title">Commercial Cleaning</h2>
+        <p>Offices and storefronts in Delaware County, Philadelphia, South Jersey, and Delaware.</p>
+      </div>
+
+      <figure class="section-photo">
+        <img src="assets/cleaning-office-action.webp" alt="Skyline cleaner wiping office glass in a commercial workspace" width="1920" height="1280" loading="lazy" />
+      </figure>
+
+      <ul class="trust-strip" aria-label="Why book with Skyline Home and Commercial Cleaning">
+        <li>Insured — $1M/$2M general liability coverage</li>
+        <li>Background-checked crew</li>
+        <li>Serving Delaware County, Philadelphia, South Jersey &amp; Delaware</li>
+      </ul>
+
+      <div class="ops-grid">
+        <article class="panel">
+          <h3>Rates</h3>
+          <div class="rate-list">
+            <div class="rate-row"><strong>Small — up to ~2,000 sq ft</strong><span class="market">$225 per visit</span></div>
+            <div class="rate-row"><strong>Medium — ~2,000–5,000 sq ft</strong><span class="market">$375 per visit</span></div>
+            <div class="rate-row"><strong>Large — ~5,000–10,000 sq ft</strong><span class="market">from $670 per visit</span></div>
+            <div class="rate-row"><strong>Over 10,000 sq ft</strong><span class="market">Free quote</span></div>
+            <div class="rate-row"><strong>Floor Stripping &amp; Sealing</strong><span class="market">Free quote</span></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h3>What's included</h3>
+          <ul class="includes-list">
+            <li>trash removal and re-bagging</li>
+            <li>dusting desks and surfaces</li>
+            <li>restroom cleaning and restocking</li>
+            <li>break-room/kitchen wipe-down</li>
+            <li>sweeping, mopping, and vacuuming floors</li>
+            <li>cleaning glass entry doors</li>
+          </ul>
+          <p class="source-note">Supplies and equipment included in the rate.</p>
+        </article>
+      </div>
+
+      <div class="pricing-callout" style="margin-top:16px">
+        <strong>Terms: month-to-month, monthly billing, 30-day written notice to cancel. Free on-site walkthrough — final price confirmed after the walkthrough. Frequency: 1×/week, 3×/week, or daily.</strong>
+        <p>Insured — $1M/$2M general liability coverage, effective November 10, 2026.</p>
+        <p>Email <a href="mailto:info@skylineeventrentals.org">info@skylineeventrentals.org</a>.</p>
+      </div>
+      <div class="request-online-wrap">
+        <a class="request-online-btn" href="https://book.fieldvibe.com/skyline-home-and-commercial-cleaning" target="_blank" rel="noopener noreferrer">Request a Cleaning Online</a>
+      </div>
+    </section>
+    </div>
+
+    <section class="section" id="junk-removal" aria-labelledby="junk-removal-title">
+      <div class="section-heading">
+        <h2 id="junk-removal-title">Junk Removal &amp; Cleanouts (Skyline Home and Commercial Cleaning)</h2>
+        <p>You point. We haul it. The same Skyline Home and Commercial Cleaning crew now hauls furniture, appliances, and full cleanouts — priced by the load, with crew, loading &amp; disposal included.</p>
+      </div>
+
+      <div class="job-gallery" aria-label="Skyline junk removal crew at work">
+        <img src="assets/junk-action-loading.webp" alt="Skyline worker loading a couch into a plain white truck" width="1920" height="1280" loading="lazy" />
+        <img src="assets/junk-action-cleanout.webp" alt="Skyline worker carrying boxes and trash bags out of a garage to a plain trailer" width="1920" height="1280" loading="lazy" />
+      </div>
+
+      <div class="ops-grid">
+        <article class="panel">
+          <h3>Priced by the load</h3>
+          <div class="rate-list">
+            <div class="rate-row"><strong>Single item / minimum pickup</strong><span class="market">$130</span></div>
+            <div class="rate-row"><strong>Quarter load</strong><span class="market">$290</span></div>
+            <div class="rate-row"><strong>Half load</strong><span class="market">$460</span></div>
+            <div class="rate-row"><strong>Three-quarter load</strong><span class="market">$620</span></div>
+            <div class="rate-row"><strong>Full load</strong><span class="market">$1,060</span></div>
+          </div>
+          <div class="pricing-callout">
+            <strong>Curbside pickup available</strong>
+            <p>Items already at the curb make pickup faster. Free quotes by photo — <a href="sms:+18444380762">text pictures to (844) 438-0762</a>.</p>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h3>What we take</h3>
+          <ul class="includes-list">
+            <li>Furniture &amp; appliances</li>
+            <li>Mattresses</li>
+            <li>Bagged junk</li>
+            <li>Yard debris</li>
+            <li>Light remodel debris</li>
+            <li>Garage, basement &amp; attic piles</li>
+          </ul>
+          <p class="source-note"><strong>Not accepted:</strong> hazardous materials (paint, chemicals, oil, asbestos). TVs, tires, and hot tubs are quoted per item.</p>
+        </article>
+      </div>
+
+      <div class="package-section" aria-labelledby="cleanouts-title">
+        <h3 id="cleanouts-title">Full cleanouts &amp; bundles</h3>
+        <div class="package-grid">
+          <article class="package"><h4>Attic, garage &amp; basement cleanouts</h4><span class="package-price">From $380</span><p>One space, sorted three ways on site: keep, donate, dump. Price confirmed by photo before the job.</p></article>
+          <article class="package"><h4>Eviction &amp; landlord trash-outs</h4><span class="package-price">$505</span><p>Per unit, with 48-hour turnaround for repeat landlords and property managers.</p></article>
+          <article class="package"><h4>Apartment &amp; house cleanouts</h4><span class="package-price">From $525</span><p>Full cleanouts priced by photo quote</p></article>
+          <article class="package"><h4>Full estate cleanouts</h4><span class="package-price">From $2,015</span><p>Whole-house clearing with donation sorting and delivery — receipts returned to the family for taxes.</p></article>
+          <article class="package"><h4>Hoarding cleanouts</h4><span class="package-price">From $1,465</span><p>Compassionate, no-judgment cleanouts. Priced only after an on-site look — never a flat quote from photos.</p></article>
+          <article class="package"><h4>Empty &amp; Clean</h4><span class="package-price">$500</span><p>1BR move-out clean + quarter-load haul — regularly $640 booked separately. One call and the unit is rent-ready.</p></article>
+          <article class="package"><h4>Cleanout + Deep Clean</h4><span class="package-price">Bundle</span><p>Add a deep clean to any cleanout booking — priced together when you book</p></article>
+        </div>
+        <div class="pricing-callout">
+          <strong>Book a haul: <a href="tel:+18444380762">call</a> or <a href="sms:+18444380762">text</a> (844) 438-0762, or <a href="mailto:info@skylineeventrentals.org">email info@skylineeventrentals.org</a></strong>
+          <p><strong>Realtors, estate attorneys &amp; funeral homes:</strong> estate cleanouts include donation sorting and delivery, with receipts returned to the family — one call handles the whole house.</p>
+          <p>Junk removal &amp; cleanouts serve Delaware County, Philadelphia, South Jersey, and Delaware.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="snow-removal" aria-labelledby="snow-title">
+      <div class="section-heading">
+        <h2 id="snow-title">Snow Removal (Skyline Home and Commercial Cleaning)</h2>
+        <p>Winter clearing by the same Skyline Home and Commercial Cleaning crew. Seasonal contracts are served first on every route — overnight storms cleared by 7 AM, with a photo texted to you as proof.</p>
+      </div>
+
+      <div class="job-gallery" aria-label="Skyline snow removal crew at work">
+        <img src="assets/snow-action-shovel.webp" alt="Skyline worker shoveling a driveway" width="1920" height="1280" loading="lazy" />
+        <img src="assets/snow-action-blower.webp" alt="Skyline worker clearing a driveway with a snow blower" width="1920" height="1280" loading="lazy" />
+      </div>
+
+      <div class="ops-grid">
+        <article class="panel">
+          <h3>Per visit — pay the same day</h3>
+          <div class="rate-list">
+            <div class="rate-row"><strong>Single-car driveway + walk + steps</strong><span class="market">$75</span></div>
+            <div class="rate-row"><strong>Two-car driveway + walk + steps</strong><span class="market">$95</span></div>
+            <div class="rate-row"><strong>Long, corner, or steep driveways</strong><span class="market">From $95 · photo quote</span></div>
+            <div class="rate-row"><strong>Salt / ice melt</strong><span class="market">+$15 · free on contracts</span></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h3>Seasonal contracts · Nov 15 – Mar 31</h3>
+          <div class="rate-list">
+            <div class="rate-row"><strong>Single-car contract</strong><span class="market">$730</span></div>
+            <div class="rate-row"><strong>Two-car contract</strong><span class="market">$1,030</span></div>
+            <div class="rate-row"><strong>Corner &amp; long driveways</strong><span class="market">Custom quote</span></div>
+          </div>
+          <ul class="includes-list">
+            <li>Unlimited visits all season at a 2-inch trigger — no call needed</li>
+            <li>Overnight storms cleared by 7 AM; daytime storms within about 6 hours of the snow ending</li>
+            <li>Salt &amp; ice melt included on every contract visit</li>
+            <li>A photo of your cleared house texted to you after every visit</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="ops-grid" style="margin-top:16px">
+        <article class="panel">
+          <h3>Commercial lots — per visit</h3>
+          <div class="rate-list">
+            <div class="rate-row"><strong>Small lot — up to ~10 spaces</strong><span class="market">$210</span></div>
+            <div class="rate-row"><strong>Medium lot — 11–30 spaces</strong><span class="market">$330</span></div>
+            <div class="rate-row"><strong>Large lot — 31–60 spaces</strong><span class="market">From $620</span></div>
+            <div class="rate-row"><strong>Over 60 spaces</strong><span class="market">Free quote</span></div>
+            <div class="rate-row"><strong>Salt / ice melt</strong><span class="market">+$35 small · +$65 medium · +$110 large</span></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h3>Commercial lots — seasonal contracts · Nov 15 – Mar 31</h3>
+          <div class="rate-list">
+            <div class="rate-row"><strong>Small lot contract</strong><span class="market">$1,985</span></div>
+            <div class="rate-row"><strong>Medium lot contract</strong><span class="market">$3,770</span></div>
+            <div class="rate-row"><strong>Large lot contract</strong><span class="market">From $7,215</span></div>
+          </div>
+          <ul class="includes-list">
+            <li>Same 2-inch trigger and cleared-by-7 AM standard as the residential routes</li>
+            <li>Salt priced per application above, or built into the seasonal contract</li>
+            <li>Blower crew — lots cleared by hand and blower, no plow truck</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="pricing-callout" style="margin-top:16px">
+        <strong>Book snow service: <a href="tel:+18444380762">call</a> or <a href="sms:+18444380762">text</a> (844) 438-0762, or <a href="mailto:info@skylineeventrentals.org">email info@skylineeventrentals.org</a></strong>
+        <p>Seasonal contracts are paid in full upfront; per-visit clearing is paid the same day. <strong>Payment options:</strong> <a href="https://www.paypal.com/paypalme/5SCQLZAT75HTY" target="_blank" rel="noopener noreferrer">PayPal</a></p>
+        <p>Now building neighborhood routes in Norwood, Glenolden, Folcroft, Prospect Park, Ridley Park, Sharon Hill, and Drexel Hill — routes close when they fill, so book before the first storm.</p>
+      </div>
+    </section>
+
+    <section class="hero" aria-labelledby="page-heading">
+      <div class="hero-main">
+        <p class="hero-kicker">Serving all 50 States</p>
+        <h1 id="page-heading">Everything Skyline needs, one screen.</h1>
+        <p class="hero-copy">Operations, daily rates, party packages, suppliers, affiliate opportunities, and ready-to-use marketing copy—organized in one place.</p>
+        <p class="tagline">Canopies • Chairs • Tables • Party Supplies — Everything You Need for an Unforgettable Event!</p>
+      </div>
+      <aside class="next-card" aria-label="Top priorities">
+        <h2>Set these two details next</h2>
+        <ol class="next-list">
+          <li><span class="num">1</span><span>Delivery service area</span></li>
+          <li><span class="num">2</span><span>Confirm the zero inventory counts in the tracker</span></li>
+        </ol>
+        <p class="next-note">The phone, email, daily rates, package prices, delivery &amp; pickup service, no-setup policy, full-payment-at-booking rule, PayPal, and Cash App are confirmed.</p>
+      </aside>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <h2 id="overview-title">Business at a glance</h2>
+        <p>A practical snapshot of what is defined, what is ready, and what still needs a decision.</p>
+      </div>
+      <div class="stats">
+        <article class="stat"><strong>4</strong><span>core rental categories</span></article>
+        <article class="stat"><strong>8</strong><span>social posts ready with business contact details</span></article>
+        <article class="stat"><strong>4</strong><span>recommended affiliate programs</span></article>
+        <article class="stat"><strong>0</strong><span>bookings entered in the tracker</span></article>
+      </div>
+
+      <div class="downloads" aria-label="Business files">
+        <a class="download" href="assets/skyline-booking-tracker.xlsx" download>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M9 4h22l8 8v32H9z" opacity=".22"/><path fill="none" stroke="currentColor" stroke-width="3" d="M10.5 4.5h20l8 8v31h-28zM30.5 4.5v9h8M17 22h15M17 29h15M17 36h10"/></svg>
+          <span><strong>Booking tracker</strong><small>Excel · bookings + inventory</small></span><span class="arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="download" href="assets/skyline-social-posts.md" download>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M7 9h34v27H20l-9 7v-7H7z" opacity=".22"/><path fill="none" stroke="currentColor" stroke-width="3" d="M7.5 8.5h33v27h-20l-9 7v-7h-4zM15 18h18M15 25h13"/></svg>
+          <span><strong>Social post pack</strong><small>Markdown · 8 posts</small></span><span class="arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="download" href="assets/skyline-supplier-research.md" download>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M6 19h36v24H6z" opacity=".22"/><path fill="none" stroke="currentColor" stroke-width="3" d="M6.5 18.5h35v24h-35zM11 18.5l5-11h16l5 11M15 28h18M15 35h11"/></svg>
+          <span><strong>Research report</strong><small>Markdown · suppliers + pricing</small></span><span class="arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="operations" aria-labelledby="operations-title">
+      <div class="section-heading">
+        <h2 id="operations-title">Operations & pricing</h2>
+        <p>Skyline’s customer-facing rates are set. Confirm the tracker’s current zero inventory counts before accepting bookings.</p>
+      </div>
+      <div class="ops-grid">
+        <article class="panel">
+          <h3>Inventory plan</h3>
+          <ul class="inventory-list">
+            <li><span><strong>10×10 pop-up canopy</strong><small>Canopies</small></span><span class="status">0 in tracker · confirm</span></li>
+            <li><span><strong>Folding chair</strong><small>Chairs</small></span><span class="status">0 in tracker · confirm</span></li>
+            <li><span><strong>6 ft folding table</strong><small>Tables</small></span><span class="status">0 in tracker · confirm</span></li>
+            <li><span><strong>Inflatable pool bar</strong><small>Party supplies</small></span><span class="status research">Researching</span></li>
+            <li><span><strong>Inflatable tiki bar + stools</strong><small>Party supplies</small></span><span class="status research">Researching</span></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3>Skyline daily rental rates</h3>
+          <div class="rate-list">
+            <div class="rate-row"><strong>10×10 pop-up canopy</strong><span class="market">$75 / day</span></div>
+            <div class="rate-row"><strong>Folding chair</strong><span class="market">$3 each / day</span></div>
+            <div class="rate-row"><strong>6-foot banquet table</strong><span class="market">$15 each / day</span></div>
+            <div class="rate-row"><strong>Inflatable pool bar</strong><span class="market">$95 / day</span></div>
+            <div class="rate-row"><strong>Inflatable tiki bar with stools</strong><span class="market">$125 / day</span></div>
+            <div class="rate-row"><strong>Party supplies</strong><span class="market">Priced per item · ask for a quote</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="package-section" aria-labelledby="package-title">
+        <h3 id="package-title">Party packages · per day</h3>
+        <div class="package-grid">
+          <article class="package"><h4>Party Starter</h4><span class="package-price">$180</span><p>1 canopy, 10 chairs, and 1 table</p></article>
+          <article class="package"><h4>Backyard Bash</h4><span class="package-price">$275</span><p>2 canopies, 20 chairs, and 3 tables</p></article>
+          <article class="package"><h4>Tiki Time</h4><span class="package-price">$270</span><p>Tiki bar with stools, 1 canopy, and 10 chairs</p></article>
+          <article class="package"><h4>Pool Party</h4><span class="package-price">$240</span><p>Inflatable pool bar, 1 canopy, and 10 chairs</p></article>
+        </div>
+        <div class="booking-terms" aria-labelledby="booking-terms-title">
+          <div>
+            <h4 id="booking-terms-title">Booking &amp; payment terms</h4>
+            <ul class="booking-term-list">
+              <li>A $105 flat delivery &amp; pickup fee applies per order, in addition to the package price; setup is not provided</li>
+              <li>Full payment is due upfront at booking to reserve your date</li>
+              <li>PayPal: <a href="https://www.paypal.com/paypalme/5SCQLZAT75HTY" target="_blank" rel="noopener noreferrer"><strong>paypal.me/5SCQLZAT75HTY</strong></a></li>
+              <li><a href="tel:+18444380762">Call</a> or <a href="sms:+18444380762">text</a> (844) 438-0762 · <a href="mailto:info@skylineeventrentals.org">Email info@skylineeventrentals.org</a></li>
+            </ul>
+          </div>
+          <aside class="cancellation-policy" aria-labelledby="cancellation-title">
+            <h4 id="cancellation-title">Cancellation policy</h4>
+            <p><strong>25% booking retainer:</strong> The first 25% of every payment is non-refundable in all cases.</p>
+            <p><strong>7 or more days before the event:</strong> The remaining 75% is refundable.</p>
+            <p><strong>Fewer than 7 days before the event:</strong> The full payment is non-refundable.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="jobs" aria-labelledby="jobs-title">
+      <div class="section-heading">
+        <h2 id="jobs-title">Now Hiring — Apply Here</h2>
+        <p>Skyline Home and Commercial Cleaning is hiring now in the Norwood / Delaware County area. Fill out the employment application form right below — it takes about two minutes, and it opens in your email ready to send to us.</p>
+      </div>
+      <article class="hiring-card">
+        <div class="hiring-main">
+          <p class="hiring-badge">Now hiring — apply direct here</p>
+          <h3>Four open jobs · 1099 contract work</h3>
+          <p>Flexible schedule. Driver travel stipend on longer trips — $10 at 15–25 miles one way, $20 over 25 miles one way, driver only when the crew rides together.</p>
+          <div class="hiring-channel">
+            <strong>Our new place to find workers: Snagajob</strong>
+            <p>Snagajob is built for hourly work — cleaners, crew members, and service jobs like these four — which is why it's Skyline's new hiring home. The jobs aren't posted there yet: once the employer account below is set up, these same four jobs go up on Snagajob at the same pay. Until then — and after — the way to apply is the application form right below on this page.</p>
+            <p><strong style="display:inline; font-family: inherit; font-size: inherit;">For Skyline (owner next step):</strong> Create the free employer account at <a href="https://www.snagajob.com/employers" target="_blank" rel="noopener noreferrer">snagajob.com/employers</a>, post these same four jobs with the Norwood, PA 19074 location and the pay above, and review the posting price on the publish screen before anything goes live — no post goes up until you approve the cost. Applications from Snagajob and from email both land with you to review.</p>
+          </div>
+          <ul class="hiring-jobs">
+            <li class="hiring-job">
+              <span><strong>House Cleaner</strong><small>Residential cleaning · Norwood, PA 19074</small></span>
+              <span class="hiring-pay">$18/hr</span>
+              <a href="#apply-form" data-apply-position="House Cleaner">Fill out the application</a>
+            </li>
+            <li class="hiring-job">
+              <span><strong>Commercial Cleaner</strong><small>Offices &amp; storefronts · Norwood, PA 19074</small></span>
+              <span class="hiring-pay">$18/hr</span>
+              <a href="#apply-form" data-apply-position="Commercial Cleaner">Fill out the application</a>
+            </li>
+            <li class="hiring-job">
+              <span><strong>Junk Removal Crew Member</strong><small>Hauling &amp; cleanouts · Norwood, PA 19074</small></span>
+              <span class="hiring-pay">$22/hr</span>
+              <a href="#apply-form" data-apply-position="Junk Removal Crew Member">Fill out the application</a>
+            </li>
+            <li class="hiring-job">
+              <span><strong>Snow Removal Crew Member</strong><small>Seasonal · Nov 15 – Mar 31 · Norwood, PA 19074</small></span>
+              <span class="hiring-pay">$22/hr</span>
+              <a href="#apply-form" data-apply-position="Snow Removal Crew Member">Fill out the application</a>
+            </li>
+          </ul>
+        </div>
+        <aside class="hiring-apply" aria-label="How to apply">
+          <h3>How to apply</h3>
+          <ol class="hiring-steps">
+            <li><span class="num">1</span><span>Pick your job above, then fill out the application form below.</span></li>
+            <li><span class="num">2</span><span>Tap “Send my application by email” — your email app opens with everything already filled in.</span></li>
+            <li><span class="num">3</span><span>Hit send in your email, then wait for a response. Every application is reviewed by email.</span></li>
+            <li><span class="num">4</span><span>Complete the two background clearances in Step 2 below — about $47 total, paid by you upfront and reimbursed in your first paycheck.</span></li>
+          </ol>
+          <a class="hiring-btn" href="#apply-form">Fill out the application below ↓</a>
+          <p class="hiring-note">Email only, please — do not call about applications. If you’re a fit, we’ll reply by email.</p>
+        </aside>
+      </article>
+
+      <article class="app-form-card" id="apply-form" aria-labelledby="apply-form-title">
+        <div class="app-form-head">
+          <h3 id="apply-form-title">Employment Application — Skyline Home and Commercial Cleaning</h3>
+          <p>Fill this out to apply for any of the four jobs above. When you tap <strong>Send my application by email</strong>, your email app opens with your application already written out to <strong>info@skylineeventrentals.org</strong> — just hit send there to finish. No email app? Use <strong>Copy my application</strong> and paste it into any email or text.</p>
+          <div class="app-requirements" role="note">
+            <strong>Before you apply — every applicant must meet all three requirements:</strong>
+            <ul>
+              <li>You live in Delaware County, Philadelphia, New Jersey, or Delaware.</li>
+              <li>You hold a valid driver's license.</li>
+              <li>You can pass a PATCH + FBI background check.</li>
+            </ul>
+          </div>
+        </div>
+        <form id="employment-application" novalidate>
+          <div class="app-grid">
+            <div class="app-field full">
+              <label for="app-position">Job I'm applying for <span class="req" aria-hidden="true">*</span></label>
+              <select id="app-position" required>
+                <option value="">— Pick a job —</option>
+                <option value="House Cleaner">House Cleaner — $18/hr</option>
+                <option value="Commercial Cleaner">Commercial Cleaner — $18/hr</option>
+                <option value="Junk Removal Crew Member">Junk Removal Crew Member — $22/hr</option>
+                <option value="Snow Removal Crew Member">Snow Removal Crew Member — $22/hr (seasonal, Nov 15 – Mar 31)</option>
+                <option value="Any open position">Any open position / not sure yet</option>
+              </select>
+            </div>
+            <div class="app-field">
+              <label for="app-city-state">What city and state do you live in? <span class="req" aria-hidden="true">*</span></label>
+              <input id="app-city-state" type="text" autocomplete="address-level2" required placeholder="e.g. Norwood, PA">
+            </div>
+            <div class="app-field">
+              <label for="app-license-valid">Do you have a valid driver's license? <span class="req" aria-hidden="true">*</span></label>
+              <select id="app-license-valid" required>
+                <option value="">— Pick one —</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="app-field">
+              <label for="app-background-check">Can you pass a PATCH + FBI background check? <span class="req" aria-hidden="true">*</span></label>
+              <select id="app-background-check" required>
+                <option value="">— Pick one —</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="app-field">
+              <label for="app-name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input id="app-name" type="text" autocomplete="name" required placeholder="First and last name">
+            </div>
+            <div class="app-field">
+              <label for="app-phone">Phone (text OK) <span class="req" aria-hidden="true">*</span></label>
+              <input id="app-phone" type="tel" autocomplete="tel" required placeholder="(555) 555-0123">
+            </div>
+            <div class="app-field">
+              <label for="app-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="app-email" type="email" autocomplete="email" required placeholder="you@example.com">
+            </div>
+            <div class="app-field">
+              <label for="app-town">Town / city you live in <span class="req" aria-hidden="true">*</span></label>
+              <input id="app-town" type="text" autocomplete="address-level2" required placeholder="e.g. Norwood, PA">
+            </div>
+            <div class="app-field">
+              <label for="app-age">Are you 18 or older? <span class="req" aria-hidden="true">*</span></label>
+              <select id="app-age" required>
+                <option value="">— Pick one —</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="app-field">
+              <label for="app-transport">Do you have reliable transportation? <span class="req" aria-hidden="true">*</span></label>
+              <select id="app-transport" required>
+                <option value="">— Pick one —</option>
+                <option value="Yes — I drive myself">Yes — I drive myself</option>
+                <option value="Yes — I have a reliable ride">Yes — I have a reliable ride</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="app-field">
+              <label for="app-license">Driver's license <span class="opt">(optional)</span></label>
+              <select id="app-license">
+                <option value="">— Pick one —</option>
+                <option value="Yes — valid driver's license">Yes — valid driver's license</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="app-field">
+              <label for="app-start">Earliest you can start <span class="opt">(optional)</span></label>
+              <input id="app-start" type="text" placeholder="e.g. Right away, or Mon Nov 23">
+            </div>
+            <div class="app-field full">
+              <label for="app-availability">Availability — days &amp; hours <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="app-availability" required placeholder="e.g. Weekdays after 9 AM, Saturdays all day"></textarea>
+            </div>
+            <div class="app-field full">
+              <label for="app-experience">Relevant experience <span class="opt">(cleaning, hauling, snow, or other work — optional)</span></label>
+              <textarea id="app-experience" placeholder="Tell us about any cleaning, junk removal, snow, or similar work you've done, and where."></textarea>
+            </div>
+            <div class="app-field full">
+              <label for="app-notes">Anything else we should know? <span class="opt">(optional)</span></label>
+              <textarea id="app-notes" placeholder="Anything else — references, questions, or details about your situation."></textarea>
+            </div>
+          </div>
+          <div class="app-actions">
+            <a class="app-submit" id="app-send-link" href="mailto:info@skylineeventrentals.org?subject=Job%20Application%20%E2%80%94%20Skyline%20Home%20and%20Commercial%20Cleaning">Send my application by email</a>
+            <button class="app-copy" type="button" id="app-copy-btn">Copy my application</button>
+          </div>
+          <p class="app-status" id="app-status" role="status" aria-live="polite"></p>
+          <p class="app-fallback">Buttons not opening for you? Skip the form — just <a href="mailto:info@skylineeventrentals.org?subject=Job%20Application%20%E2%80%94%20Skyline%20Home%20and%20Commercial%20Cleaning">email us</a> your name, phone number, town, the job you want, your experience, and your availability at <strong>info@skylineeventrentals.org</strong> and we’ll review it the same way.</p>
+          <div class="app-manual" id="app-manual" hidden>
+            <label for="app-manual-text">Your application, written out — select all of it, copy it, and email it to info@skylineeventrentals.org:</label>
+            <textarea id="app-manual-text" rows="11" readonly></textarea>
+          </div>
+          <p class="app-fineprint">Applications go to info@skylineeventrentals.org and are reviewed by email only — please do not call about applications. All four jobs are 1099 contract work, paid per job. By sending, you confirm the information above is accurate. <strong>Do not put your Social Security number in this application or email it to us — that number goes only on the official Pennsylvania clearance websites in Step 2 below, never on this website.</strong></p>
+        </form>
+      </article>
+
+      <article class="clearance-card" id="clearances" aria-labelledby="clearance-title">
+        <div class="clearance-head">
+          <h3 id="clearance-title">Step 2 — Background Checks: Both PA Clearances</h3>
+          <p>Every Skyline worker runs <strong>both Pennsylvania clearances</strong> before starting. You complete them yourself on the <strong>official state websites</strong> linked below and pay the fees there — <strong>about $47 total</strong>. Keep your certificates and receipts: <strong>the full cost is reimbursed in your first paycheck.</strong></p>
+        </div>
+        <div class="clearance-safe" role="note">
+          <strong>Your Social Security number goes to the Pennsylvania websites only — NOT to this website.</strong>
+          <p>Skyline never asks for your Social Security number — not on this site, not on the application form above, and not by email. You type that number yourself, only on the official Pennsylvania and IdentoGO pages linked below, when you run your clearances. All we ever need from you is the finished certificate for each clearance.</p>
+        </div>
+        <ul class="clearance-list">
+          <li class="clearance-row">
+            <span>
+              <strong>1. PA State Police Criminal History Check (PATCH)</strong>
+              <small>Run online through the Pennsylvania State Police PATCH system. Pay by card on the site — a clean result usually comes back right away to view, save, and print.</small>
+            </span>
+            <span class="clearance-fee">$22</span>
+            <a class="clearance-link" href="https://epatch.pa.gov" target="_blank" rel="noopener noreferrer">Start at epatch.pa.gov ↗</a>
+          </li>
+          <li class="clearance-row">
+            <span>
+              <strong>2. FBI Fingerprint Background Check</strong>
+              <small>Register and pay online through IdentoGO, then get fingerprinted at an IdentoGO enrollment center near you — bring the ID you registered with. Book the appointment as part of registration.</small>
+            </span>
+            <span class="clearance-fee">≈ $25</span>
+            <a class="clearance-link" href="https://www.identogo.com" target="_blank" rel="noopener noreferrer">Start at identogo.com ↗</a>
+          </li>
+        </ul>
+        <div class="clearance-total">
+          <strong>Total for both clearances</strong>
+          <span>About $47 — reimbursed in your first paycheck</span>
+        </div>
+        <p class="clearance-next"><strong>When you're done:</strong> email your two certificates to <a href="mailto:info@skylineeventrentals.org?subject=My%20Background%20Clearances">info@skylineeventrentals.org</a> with your name and the job you applied for, and keep your payment receipts — bring both to your first job so the fees land in your first paycheck.</p>
+      </article>
+    </section>
+
+    <section class="section" id="shop" aria-labelledby="shop-title">
+      <div class="section-heading">
+        <h2 id="shop-title">Party Supplies Shop</h2>
+        <p>Shop Amazon party supplies from anywhere in the United States. Amazon or the seller handles checkout, fulfillment, and delivery. Setup is not included.</p>
+      </div>
+
+      <div class="checkout-layout" aria-label="Skyline rental shop and cart">
+        <div class="checkout-catalog">
+          <h3>Rental checkout</h3>
+          <p class="catalog-intro">Choose your package, add-on, or individual rentals. Set a quantity, add it to your cart, then pay by PayPal or Cash App.</p>
+
+          <div class="product-group" aria-labelledby="packages-shop-title">
+            <h4 id="packages-shop-title">Party packages</h4>
+            <div class="product-row">
+              <span class="product-name"><strong>Party Starter package</strong><small>$105 flat delivery per order</small></span>
+              <span class="product-price">$180</span>
+              <input class="product-qty" id="qty-party-starter" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Party Starter quantity">
+              <button class="add-cart-btn" type="button" data-product="party-starter" data-name="Party Starter package" data-price-cents="18000" data-qty="qty-party-starter">Add</button>
+            </div>
+            <div class="product-row">
+              <span class="product-name"><strong>Backyard Bash package</strong><small>$105 flat delivery per order</small></span>
+              <span class="product-price">$275</span>
+              <input class="product-qty" id="qty-backyard-bash" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Backyard Bash quantity">
+              <button class="add-cart-btn" type="button" data-product="backyard-bash" data-name="Backyard Bash package" data-price-cents="27500" data-qty="qty-backyard-bash">Add</button>
+            </div>
+            <div class="product-row">
+              <span class="product-name"><strong>Tiki Time package</strong><small>$105 flat delivery per order</small></span>
+              <span class="product-price">$270</span>
+              <input class="product-qty" id="qty-tiki-time" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Tiki Time quantity">
+              <button class="add-cart-btn" type="button" data-product="tiki-time" data-name="Tiki Time package" data-price-cents="27000" data-qty="qty-tiki-time">Add</button>
+            </div>
+            <div class="product-row">
+              <span class="product-name"><strong>Pool Party package</strong><small>$105 flat delivery per order</small></span>
+              <span class="product-price">$240</span>
+              <input class="product-qty" id="qty-pool-party" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Pool Party quantity">
+              <button class="add-cart-btn" type="button" data-product="pool-party" data-name="Pool Party package" data-price-cents="24000" data-qty="qty-pool-party">Add</button>
+            </div>
+          </div>
+
+          <div class="product-group" aria-labelledby="individual-shop-title">
+            <h4 id="individual-shop-title">Individual rentals</h4>
+            <div class="product-row">
+              <span class="product-name"><strong>Canopy</strong><small>Per day</small></span>
+              <span class="product-price">$75</span>
+              <input class="product-qty" id="qty-canopy" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Canopy quantity">
+              <button class="add-cart-btn" type="button" data-product="canopy" data-name="Canopy" data-price-cents="7500" data-qty="qty-canopy">Add</button>
+            </div>
+            <div class="product-row">
+              <span class="product-name"><strong>Chairs</strong><small>Each</small></span>
+              <span class="product-price">$3</span>
+              <input class="product-qty" id="qty-chair" type="number" inputmode="numeric" min="2" max="998" step="2" value="2" aria-label="Chair quantity (pairs of two)">
+              <button class="add-cart-btn" type="button" data-product="chair" data-name="Chairs" data-price-cents="300" data-qty="qty-chair" data-step="2">Add</button>
+            </div>
+            <div class="product-row">
+              <span class="product-name"><strong>6ft table</strong><small>Each</small></span>
+              <span class="product-price">$15</span>
+              <input class="product-qty" id="qty-table" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="6 foot table quantity">
+              <button class="add-cart-btn" type="button" data-product="table" data-name="6ft table" data-price-cents="1500" data-qty="qty-table">Add</button>
+            </div>
+            <div class="product-row">
+              <span class="product-name"><strong>Inflatable pool bar</strong><small>Per day</small></span>
+              <span class="product-price">$95</span>
+              <input class="product-qty" id="qty-pool-bar" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Inflatable pool bar quantity">
+              <button class="add-cart-btn" type="button" data-product="pool-bar" data-name="Inflatable pool bar" data-price-cents="9500" data-qty="qty-pool-bar">Add</button>
+            </div>
+            <div class="product-row">
+              <span class="product-name"><strong>Tiki bar with stools</strong><small>Per day</small></span>
+              <span class="product-price">$125</span>
+              <input class="product-qty" id="qty-tiki-bar" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Tiki bar with stools quantity">
+              <button class="add-cart-btn" type="button" data-product="tiki-bar" data-name="Tiki bar with stools" data-price-cents="12500" data-qty="qty-tiki-bar">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="cart-panel" aria-labelledby="cart-title">
+          <h3 id="cart-title">Your cart</h3>
+          <p class="cart-count" id="cart-count">0 items</p>
+          <div class="cart-items" id="cart-items"></div>
+          <p class="cart-empty" id="cart-empty">Your cart is empty. Add a package or rental to begin.</p>
+          <div class="cart-delivery" id="cart-delivery" hidden><span>Delivery &amp; pickup — flat per order</span><strong>$105.00</strong></div>
+          <div class="cart-total"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+          <ul class="cart-notes">
+            <li><strong>$105 flat delivery &amp; pickup per order.</strong> The $105 delivery fee applies to every order.</li>
+            <li>Full payment is due upfront to reserve.</li>
+            <li><strong>Payment options:</strong> PayPal or Cash App.</li>
+            <li>The first 25% of every payment is a non-refundable retainer. The remainder is refundable if cancelled 7+ days before the event; no refund within 7 days.</li>
+          </ul>
+          <a class="paypal-checkout" id="paypal-checkout" href="https://www.paypal.com/paypalme/5SCQLZAT75HTY/0" target="_blank" rel="noopener noreferrer" aria-disabled="true">Checkout with PayPal</a>
+          <a class="pay-here-btn cart-pay-here" href="https://www.paypal.com/paypalme/5SCQLZAT75HTY" target="_blank" rel="noopener noreferrer">PayPal</a>
+          <p class="paypal-note" id="paypal-note">PayPal opens with your exact cart total.</p>
+        </aside>
+      </div>
+
+      <div class="business-model" aria-label="Rentals and shop comparison">
+        <article>
+          <strong>Rentals</strong>
+          <p>Canopies, chairs, and tables are available in the Philadelphia area. A $105 flat delivery &amp; pickup fee applies per order. Setup is not provided.</p>
+        </article>
+        <article>
+          <strong>Shop</strong>
+          <p>Amazon party supplies are delivered to customers in all 50 states. Setup is not included.</p>
+        </article>
+      </div>
+
+      <div class="shop-grid" aria-label="Partner shopping categories">
+        <article class="shop-card">
+          <h3>Canopies &amp; Tents</h3>
+          <div class="shop-partner">CanopyMart via ShareASale · 10% commission</div>
+          <p>Buy your own pop-up canopy.</p>
+          <div class="shop-shipping">Partner ships directly to the customer</div>
+          <a class="shop-button" href="#partner-links-pending">Shop canopies &amp; tents</a>
+        </article>
+
+        <article class="shop-card">
+          <h3>Party Supplies &amp; Decorations</h3>
+          <div class="shop-partner">Oriental Trading · 5% commission</div>
+          <p>Balloons, tableware, themed décor.</p>
+          <div class="shop-shipping">Partner ships directly to the customer</div>
+          <a class="shop-button" href="#partner-links-pending">Shop party supplies</a>
+        </article>
+
+        <article class="shop-card">
+          <h3>Event Furniture &amp; Décor</h3>
+          <div class="shop-partner">Wayfair via CJ Affiliate · 5–7% commission</div>
+          <p>Chairs, tables, outdoor furniture to own.</p>
+          <div class="shop-shipping">Partner ships directly to the customer</div>
+          <a class="shop-button" href="#partner-links-pending">Shop furniture &amp; décor</a>
+        </article>
+
+        <article class="shop-card amazon-shop-card">
+          <h3>Shop Party Supplies on Amazon</h3>
+          <div class="shop-partner">Amazon · live product links</div>
+          <p>Browse canopies, lighting, décor, and party essentials from anywhere in the United States. Prices and availability are shown on Amazon.</p>
+          <ul class="amazon-product-list">
+            <li><a href="https://www.amazon.com/dp/B0FC6M9XK6/ref=as_li_ss_tl?tag=shylinerental-20" target="_blank" rel="noopener noreferrer">10×10 Pop-Up Canopy Tent with sandbags &amp; carry bag (GarveeLife)</a></li>
+            <li><a href="https://www.amazon.com/dp/B016Q1GSNY/ref=cm_sw_r_cso_cp_apan_dp_2C2WRWE193DBSYAF3527?tag=shylinerental-20" target="_blank" rel="noopener noreferrer">Goutime Canopy Weight Bags, Set of 4 (160 lbs)</a></li>
+            <li><a href="https://www.amazon.com/dp/B09MV84P7R/ref=as_li_ss_tl?tag=shylinerental-20" target="_blank" rel="noopener noreferrer">TIKI Easy Install 4-Pack Metal Tiki Torches, 65 inch</a></li>
+            <li><a href="https://www.amazon.com/dp/B0FJRP5GLH/ref=cm_sw_r_as_gl_apa_gl_i_4YG3SR1VGXFCM8W0TCB7?tag=shylinerental-20" target="_blank" rel="noopener noreferrer">Brightown 100FT Solar Outdoor String Lights with Remote</a></li>
+            <li><a href="https://www.amazon.com/dp/B09V3DQRZX/ref=cm_sw_r_as_gl_api_gl_i_C49WHAKDN158NDKMVR07?tag=shylinerental-20" target="_blank" rel="noopener noreferrer">POZA Rose Gold Inflatable Floating Pool Bar Cooler</a></li>
+            <li><a href="https://www.amazon.com/dp/B07R49JLVQ?tag=shylinerental-20" target="_blank" rel="noopener noreferrer">Serene Selection White &amp; Gold Balloon Arch &amp; Garland Kit (with pump)</a></li>
+            <li><a href="https://www.amazon.com/dp/B091GP82YW/ref=cm_sw_r_cso_fm_apin_dp_E4QC70DGBMZWWWCKJ7WW?tag=shylinerental-20" target="_blank" rel="noopener noreferrer">JOLLY PARTY 350-Piece White &amp; Rose Gold Disposable Dinnerware Set (serves 50)</a></li>
+          </ul>
+          <div class="shop-shipping">Amazon and its sellers handle checkout, fulfillment, and shipping</div>
+        </article>
+      </div>
+
+      <div class="affiliate-disclosure" id="partner-links-pending">
+        <p><strong>Affiliate disclosure</strong></p>
+        <p>As an Amazon Associate, Skyline Event Rentals earns from qualifying purchases made through the Amazon product links above. The other partner shop links remain pending until those affiliate accounts are approved.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <p>Quick answers on service areas, booking, payment, and the rental cancellation policy.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What areas do you serve?</summary>
+          <div class="detail-body"><p>For cleaning, Skyline Home and Commercial Cleaning serves Delaware County, Philadelphia, South Jersey, and Delaware. Skyline Event Rentals serves all 50 states.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I book?</summary>
+          <div class="detail-body"><p>Text or call <a href="tel:+18444380762">(844) 438-0762</a>, email <a href="mailto:info@skylineeventrentals.org">info@skylineeventrentals.org</a>, or — for cleaning — use the Request a Cleaning Online button in the Cleaning and Commercial Cleaning sections above.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I pay?</summary>
+          <div class="detail-body"><p>Pay by PayPal or Cash App. Rentals are paid in full up front.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What is the rental cancellation policy?</summary>
+          <div class="detail-body"><p>The first 25% of every payment is a non-refundable retainer. The rest is refundable if you cancel 7 or more days before the event. There is no refund within 7 days of the event.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="vendors" aria-labelledby="vendors-title">
+      <div class="section-heading">
+        <h2 id="vendors-title">Preferred Vendors</h2>
+        <p>Skyline is building a trusted network of local event professionals to help customers plan more of their event in one place.</p>
+      </div>
+
+      <div class="vendor-grid" aria-label="Preferred vendor opportunities">
+        <article class="vendor-card">
+          <h3>DJ Partner</h3>
+          <p>Preferred vendor listing available for a local DJ.</p>
+          <div class="vendor-invite">Want to be listed as a preferred vendor? <a href="tel:+18444380762">Call</a> or <a href="sms:+18444380762">text</a> (844) 438-0762, or <a href="mailto:info@skylineeventrentals.org">email info@skylineeventrentals.org</a></div>
+        </article>
+        <article class="vendor-card">
+          <h3>Photographer Partner</h3>
+          <p>Preferred vendor listing available for a local event photographer.</p>
+          <div class="vendor-invite">Want to be listed as a preferred vendor? <a href="tel:+18444380762">Call</a> or <a href="sms:+18444380762">text</a> (844) 438-0762, or <a href="mailto:info@skylineeventrentals.org">email info@skylineeventrentals.org</a></div>
+        </article>
+        <article class="vendor-card">
+          <h3>Che'LaRue Tastefully Done Catering</h3>
+          <p>Norwood, PA</p>
+          <div class="vendor-invite"><a href="tel:+18444380762">Call</a> or <a href="sms:+18444380762">text</a> (844) 438-0762 · <a href="mailto:info@skylineeventrentals.org">Email info@skylineeventrentals.org</a><br><span>chelaruecatering.net</span></div>
+        </article>
+      </div>
+
+      <aside class="styling-addons" aria-labelledby="styling-title">
+        <h3 id="styling-title">Event Styling Add-ons</h3>
+        <p>Balloon garland - starting at $160 (6 ft), $25/ft</p>
+      </aside>
+    </section>
+
+    <section class="section" id="sourcing" aria-labelledby="sourcing-title">
+      <div class="section-heading">
+        <h2 id="sourcing-title">Suppliers & extra income</h2>
+        <p>Start with nearby or transparent-price suppliers, then add affiliate links that match what rental customers already need.</p>
+      </div>
+      <div class="sourcing-layout">
+        <div class="supplier-stack" aria-label="Supplier shortlist">
+          <details open>
+            <summary><span>EventStable · chairs & tables</span><span class="status research">Best published pricing</span></summary>
+            <div class="detail-body">
+              <p>Commercial rental inventory with upfront wholesale pricing. Plastic folding chairs from <strong>$15.99</strong>; 6 ft banquet tables around <strong>$79.49–$84.49</strong>.</p>
+              <a href="https://www.eventstable.com/table-packages" target="_blank" rel="noopener noreferrer">Browse table packages</a>
+            </div>
+          </details>
+          <details>
+            <summary><span>Global Event Supply · factory-direct</span><span class="status research">Metro New York warehouse</span></summary>
+            <div class="detail-body">
+              <p>Rental-company supplier for folding chairs, tables, and event furniture. A Metro New York warehouse may help keep shipping costs to Philadelphia lower. Quote required.</p>
+              <a href="https://www.globaleventsupply.com/" target="_blank" rel="noopener noreferrer">Visit Global Event Supply</a>
+            </div>
+          </details>
+          <details>
+            <summary><span>Party Express · party supplies</span><span class="status research">Pennsylvania-based</span></summary>
+            <div class="detail-body">
+              <p>More than 8,000 party items, no minimum order, and wholesale business accounts. Good fit for decorations, tableware, favors, and event add-ons.</p>
+              <a href="https://www.partyexpress.com" target="_blank" rel="noopener noreferrer">Visit Party Express</a>
+            </div>
+          </details>
+          <details>
+            <summary><span>Uncle Wiener’s · starter canopy</span><span class="status research">$109.95 benchmark</span></summary>
+            <div class="detail-body">
+              <p>Budget 10×10 steel pop-up canopy. Useful as a starter-cost benchmark, but a commercial-grade frame is a stronger long-term rental choice.</p>
+              <a href="https://unclewiener.com/products/10x10-ft-white-pop-up-canopy-tent-with-carry-bag-outdoor-event-shelter-sku-2506173" target="_blank" rel="noopener noreferrer">View the canopy</a>
+            </div>
+          </details>
+          <details>
+            <summary><span>Display Wholesale · printed canopies</span><span class="status research">PA warehouse</span></summary>
+            <div class="detail-body">
+              <p>Custom-printed 10×10 canopy options and a Pennsylvania warehouse. Pricing requires a quote.</p>
+              <a href="https://display-wholesale.com/collections/10ft-pop-up-canopy-tents/products/10-ft-pop-up-canopy-tent-with-print" target="_blank" rel="noopener noreferrer">View canopy options</a>
+            </div>
+          </details>
+        </div>
+
+        <aside class="affiliate-card">
+          <h3>Affiliate shortlist</h3>
+          <p>Recommended programs for customer add-ons and products Skyline does not rent.</p>
+          <ul class="affiliate-list">
+            <li><span><a href="https://commission.academy/blog/best-gazebo-affiliate-program/" target="_blank" rel="noopener noreferrer">CanopyMart</a><small>Canopies & accessories</small></span><span class="commission">10%</span></li>
+            <li><span><a href="https://www.orientaltrading.com/h3-affiliate-program.fltr" target="_blank" rel="noopener noreferrer">Oriental Trading</a><small>Party supplies</small></span><span class="commission">5%</span></li>
+            <li><span><a href="https://uppromote.com/affiliate-directory/the-wayfair/" target="_blank" rel="noopener noreferrer">Wayfair</a><small>Furniture & décor</small></span><span class="commission">5–7%</span></li>
+            <li><span><a href="https://www.earninglivingonline.com/amazon-associates-affiliate-strategy-2026/" target="_blank" rel="noopener noreferrer">Amazon Associates</a><small>Catch-all program</small></span><span class="commission">≈3%</span></li>
+          </ul>
+          <p class="source-note" style="color:inherit;opacity:.74">Program terms were researched September 20, 2026. Confirm current rates and acceptance requirements before applying.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="marketing" aria-labelledby="marketing-title">
+      <div class="section-heading">
+        <h2 id="marketing-title">Marketing kit</h2>
+        <p>The business phone number and email are included. Update the numbers below for this session if needed, then copy any post.</p>
+      </div>
+      <div class="flyer-gallery" aria-label="Business flyers — tap to enlarge">
+        <button class="flyer-thumb" type="button" data-flyer-src="assets/flyer-rentals.png" data-flyer-alt="Skyline Event Rentals rental menu flyer" data-flyer-caption="Rental flyer with rental rates for canopies, chairs, tables, the tiki bar, and party packages, plus $105 flat delivery. Call or text (844) 438-0762, scan the QR code, or visit skylineeventrentals.org.">
+          <img src="assets/flyer-rentals.png" alt="Skyline Event Rentals rental menu flyer" loading="lazy">
+          <span>Rentals</span>
+        </button>
+        <button class="flyer-thumb" type="button" data-flyer-src="assets/flyer-cleaning.png" data-flyer-alt="Skyline Home and Commercial Cleaning services flyer" data-flyer-caption="Cleaning flyer covering standard and deep cleaning, move-in and move-out cleans, kitchens, bathrooms, floors, and dusting.">
+          <img src="assets/flyer-cleaning.png" alt="Skyline Home and Commercial Cleaning services flyer" loading="lazy">
+          <span>Cleaning services</span>
+        </button>
+        <button class="flyer-thumb" type="button" data-flyer-src="assets/flyer-commercial.png" data-flyer-alt="Skyline Home and Commercial Cleaning commercial cleaning flyer" data-flyer-caption="Commercial cleaning flyer covering offices, break rooms, restrooms, property turnovers, and common areas.">
+          <img src="assets/flyer-commercial.png" alt="Skyline Home and Commercial Cleaning commercial cleaning flyer" loading="lazy">
+          <span>Commercial cleaning</span>
+        </button>
+        <button class="flyer-thumb" type="button" data-flyer-src="assets/flyer-junk-removal.png" data-flyer-alt="Skyline Home and Commercial Cleaning junk removal and cleanouts flyer" data-flyer-caption="Junk removal &amp; cleanouts flyer with by-the-load pricing, cleanouts from $525, and photo quotes. Call or text (844) 438-0762, scan the QR code, or visit skylineeventrentals.org.">
+          <img src="assets/flyer-junk-removal.png" alt="Skyline Home and Commercial Cleaning junk removal and cleanouts flyer" loading="lazy">
+          <span>Junk removal &amp; cleanouts</span>
+        </button>
+        <button class="flyer-thumb" type="button" data-flyer-src="assets/flyer-snow-removal.png" data-flyer-alt="Skyline Home and Commercial Cleaning snow removal flyer" data-flyer-caption="Snow removal flyer with per-visit clearing rates and seasonal contracts for Nov 15 – Mar 31, cleared by 7 AM with photo proof. Call or text (844) 438-0762, scan the QR code, or visit skylineeventrentals.org.">
+          <img src="assets/flyer-snow-removal.png" alt="Skyline Home and Commercial Cleaning snow removal flyer" loading="lazy">
+          <span>Snow removal</span>
+        </button>
+      </div>
+
+      <div class="marketing-grid">
+        <aside class="phone-prep">
+          <h3>Prepare the posts</h3>
+          <label for="phone">Business phone number</label>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" value="(844) 438-0762" aria-describedby="phone-help" />
+          <p id="phone-help">Skyline’s confirmed business number. Changes stay only while the page is open.</p>
+          <p><strong>Email:</strong> <a href="mailto:info@skylineeventrentals.org">info@skylineeventrentals.org</a></p>
+          <div class="flyer-status">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" opacity=".22" d="M9 4h30v40H9z"/><path fill="none" stroke="currentColor" stroke-width="3" d="M9.5 4.5h29v39h-29zM16 15h16M16 22h16M16 29h10"/></svg>
+            <div><strong>Flyer details are ready</strong><p>The phone, email, rates, PayPal, Cash App, delivery &amp; pickup service, no-setup policy, and full-payment-at-booking rule are set.</p></div>
+          </div>
+        </aside>
+
+        <div class="post-stack">
+          <article class="post-card">
+            <div class="post-top"><h3>Facebook / Nextdoor launch post</h3><button class="copy-btn" type="button" data-copy="post-1">Copy post</button></div>
+            <p class="post-text" id="post-1">🎪 Now booking! Skyline Event Rentals is open for business in Philly and the surrounding areas.
+
+Canopies • Chairs • Tables • Party Supplies – Everything You Need for an Unforgettable Event!
+
+Birthdays, cookouts, graduations, family reunions — a $105 flat delivery &amp; pickup fee applies per order, in addition to the package price; setup is not provided. Message or call (844) 438-0762, or email info@skylineeventrentals.org to reserve your date. Pay with PayPal at paypal.me/5SCQLZAT75HTY. Dates fill fast in party season!</p>
+          </article>
+
+          <article class="post-card">
+            <div class="post-top"><h3>Instagram caption</h3><button class="copy-btn" type="button" data-copy="post-2">Copy post</button></div>
+            <p class="post-text" id="post-2">Your event, upgraded. ⛺✨ Canopies, chairs, tables &amp; party supplies — a $105 flat delivery &amp; pickup fee applies per order, in addition to the package price; setup is not provided. Now booking in Philadelphia &amp; nearby. DM, call (844) 438-0762, or email info@skylineeventrentals.org 📞 PayPal: paypal.me/5SCQLZAT75HTY #PhillyEvents #PartyRentals #EventRentals #SkylineEventRentals</p>
+          </article>
+
+          <article class="post-card">
+            <div class="post-top"><h3>Short promo</h3><button class="copy-btn" type="button" data-copy="post-3">Copy post</button></div>
+            <p class="post-text" id="post-3">🎪 SKYLINE EVENT RENTALS — Canopies • Chairs • Tables • Party Supplies. A $105 flat delivery &amp; pickup fee applies per order, in addition to the package price; setup is not provided. Call/text (844) 438-0762 or email info@skylineeventrentals.org to book your date! PayPal: paypal.me/5SCQLZAT75HTY</p>
+          </article>
+
+          <article class="post-card">
+            <div class="post-top"><h3>Cleaning post — Facebook / Nextdoor / Craigslist</h3><button class="copy-btn" type="button" data-copy="post-4">Copy post</button></div>
+            <p class="post-text" id="post-4">🧹 Skyline Home and Commercial Cleaning — house cleaning across Delaware County, Philadelphia, South Jersey &amp; Delaware. Standard cleans from $160 (1BR) · $200 (2BR) · $250 (3BR) · $325 (4+BR). Deep cleans from $285, move-in/move-out from $350 (apartment) · $465 (house), weekly &amp; biweekly plans. Call or text (844) 438-0762 or email info@skylineeventrentals.org. PayPal: paypal.me/5SCQLZAT75HTY</p>
+          </article>
+
+          <article class="post-card">
+            <div class="post-top"><h3>Junk removal &amp; cleanouts — Facebook / Craigslist / Thumbtack</h3><button class="copy-btn" type="button" data-copy="post-5">Copy post</button></div>
+            <p class="post-text" id="post-5">🚛 You point. We haul it. Skyline Home and Commercial Cleaning now does junk removal &amp; cleanouts — furniture, appliances, mattresses, yard debris, garage &amp; basement piles. Priced by the load: single item $130 · ¼ load $290 · ½ load $460 · ¾ load $620 · full load $1,060, disposal included. Free quote by photo — text pictures to (844) 438-0762. Serving Delaware County, Philadelphia, South Jersey &amp; Delaware. PayPal: paypal.me/5SCQLZAT75HTY</p>
+          </article>
+
+          <article class="post-card">
+            <div class="post-top"><h3>Snow removal — Facebook / Nextdoor / neighborhood groups</h3><button class="copy-btn" type="button" data-copy="post-6">Copy post</button></div>
+            <p class="post-text" id="post-6">❄️ Snow contracts are open! Skyline Home and Commercial Cleaning clears your driveway, walk &amp; steps all season (Nov 15–Mar 31). Seasonal contracts: $730 single-car / $1,030 two-car — unlimited visits at a 2-inch trigger, cleared by 7 AM after overnight storms, salt included, photo proof texted after every visit. Per-visit clearing too: $75 single / $95 two-car. Routes fill by neighborhood — Norwood, Glenolden, Folcroft, Prospect Park, Ridley Park, Sharon Hill, Drexel Hill. Call or text (844) 438-0762 to grab your spot before the first storm. PayPal: paypal.me/5SCQLZAT75HTY</p>
+          </article>
+
+          <article class="post-card">
+            <div class="post-top"><h3>Now hiring — all social pages</h3><button class="copy-btn" type="button" data-copy="post-8">Copy post</button></div>
+            <p class="post-text" id="post-8">📢 NOW HIRING — Skyline Home and Commercial Cleaning (Norwood / Delaware County area)
+• House Cleaner — $18/hr
+• Commercial Cleaner — $18/hr
+• Junk Removal Crew Member — $22/hr
+• Snow Removal Crew Member — $22/hr (seasonal, Nov 15–Mar 31)
+Contract work, flexible schedule. Driver travel stipend on longer trips.
+
+HOW TO APPLY: Apply through our website — go to the Now Hiring section on skylineeventrentals.org and fill out the employment application form, or email your name, phone, town, experience, and availability to info@skylineeventrentals.org, then wait for a response. These jobs are also being posted on Snagajob, our new hiring board. Please do not call about applications — applications are reviewed by email only.</p>
+          </article>
+
+          <article class="post-card">
+            <div class="post-top"><h3>Landlords &amp; realtors — Craigslist / Facebook / direct outreach</h3><button class="copy-btn" type="button" data-copy="post-7">Copy post</button></div>
+            <p class="post-text" id="post-7">🏠 Landlords, property managers &amp; realtors — Skyline Home and Commercial Cleaning turns units around fast. Eviction &amp; landlord trash-outs from $505/unit with 48-hour turnaround for repeat clients. Empty &amp; Clean bundle: 1BR move-out clean + quarter-load haul for $500 — one call and the unit is rent-ready. Full estate cleanouts from $2,015 with donation sorting and tax receipts for the family. Serving Delaware County, Philadelphia, South Jersey &amp; Delaware. Call or text (844) 438-0762 · info@skylineeventrentals.org. PayPal: paypal.me/5SCQLZAT75HTY</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>Where to push each post &amp; flyer</h3>
+        <div class="rate-list">
+          <div class="rate-row"><strong>Facebook page &amp; neighborhood groups</strong><span class="market">Posts 1, 4, 5, 6, 7 + all flyers</span></div>
+          <div class="rate-row"><strong>Instagram</strong><span class="market">Post 2 + flyer images</span></div>
+          <div class="rate-row"><strong>Nextdoor</strong><span class="market">Posts 1, 4, 6</span></div>
+          <div class="rate-row"><strong>Craigslist · services</strong><span class="market">Posts 4, 5, 7</span></div>
+          <div class="rate-row"><strong>Thumbtack</strong><span class="market">Cleaning, junk removal &amp; snow categories — Posts 4, 5, 6</span></div>
+          <div class="rate-row"><strong>TikTok</strong><span class="market">Post 3 + flyer images</span></div>
+          <div class="rate-row"><strong>Google Business Profile &amp; Yelp</strong><span class="market">Posts 4, 5, 6 + flyer images</span></div>
+          <div class="rate-row"><strong>Hiring — Snagajob + all social pages</strong><span class="market">Post 8 — jobs headed to Snagajob; apply now through the website by email, no phone calls</span></div>
+        </div>
+        <p class="source-note">Facebook, Instagram, and Nextdoor are live channels, and the Thumbtack profile is already set up for Skyline Home and Commercial Cleaning Craigslist, TikTok, Google Business Profile, and Yelp are the new channels — post the matching flyer image with the copy above on each.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="roadmap-title">
+      <div class="section-heading">
+        <h2 id="roadmap-title">Recommended next moves</h2>
+        <p>Do these in order so the marketing and booking tools work together.</p>
+      </div>
+      <ol class="roadmap">
+        <li><strong>Confirm inventory &amp; area</strong><span>Record what you currently own and define the delivery service area.</span></li>
+        <li><strong>Collect full payment</strong><span>Take full payment upfront at booking through PayPal or Cash App to reserve the date, then record it in the tracker.</span></li>
+        <li><strong>Publish everywhere</strong><span>Push the posts and flyers to Facebook, Instagram, Nextdoor, Craigslist, Thumbtack, TikTok, Google, and Yelp with clear pricing.</span></li>
+        <li><strong>Build the back end</strong><span>Start every inquiry in the tracker, then compare supplier buys by payback period.</span></li>
+      </ol>
+    </section>
+
+    <section class="section game-section" id="games" aria-labelledby="games-title">
+      <div class="portal">
+        <div class="portal-head">
+          <div>
+            <p class="portal-eyebrow">Skyline Arcade — Upgraded</p>
+            <h2 id="games-title">Game Portal <span class="portal-v2">Upgraded</span></h2>
+            <p class="lead">All three games got an upgrade — power-ups, combos, tougher enemies, and a boss fight — and they now play right here on this page. No download, no new tab. Free on phone or computer.</p>
+          </div>
+          <div class="portal-count" aria-label="3 upgraded games">
+            <strong>3</strong>
+            <span>upgraded games — play right here</span>
+          </div>
+        </div>
+
+        <div class="portal-grid">
+          <article class="portal-game">
+            <div class="portal-art art-defender">
+              <span class="portal-badge alt">Space Shooter</span>
+              <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 L64 52 L82 66 L64 62 L60 88 L50 78 L40 88 L36 62 L18 66 L36 52 Z" fill="#f7c948" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="42" r="7" fill="#0b3447"/><path d="M44 88 Q50 98 56 88 L52 80 L48 80 Z" fill="#23b6cf"/></svg>
+            </div>
+            <div class="portal-body">
+              <p class="portal-genre">Arcade · Waves · Power-Ups · Combo</p>
+              <h3>Skyline Defender — Deluxe</h3>
+              <p class="desc">The asteroid game, upgraded. Chain kills to raise your combo multiplier and grab falling power-ups — ★ triple shot, S shield, + extra life. Red drones shoot back from Wave 2.</p>
+              <ul class="portal-meta"><li>1 player</li><li>Triple shot &amp; shield</li><li>Touch controls</li></ul>
+              <button class="portal-play" type="button" data-game="defender">▶ Play Here — Upgraded</button>
+              <a class="portal-full" href="https://muse.ai/s/skyline-defender-shooter-game-xhxo6f9u7xlxmk1/rb5ESI0LP3kqBN_4M-Lgp1dvqfOoJI2FUITW8sAtiCc" target="_blank" rel="noopener noreferrer">Open the original full-screen version ↗</a>
+            </div>
+          </article>
+
+          <article class="portal-game">
+            <div class="portal-art art-brawler">
+              <span class="portal-badge alt">Beat ’Em Up</span>
+              <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="38" cy="26" r="11" fill="#ffd9a0"/><path d="M24 42 Q38 34 52 42 L58 68 L48 68 L44 52 L38 78 L28 78 L30 52 L22 62 L14 56 Z" fill="#eef8fa"/><path d="M52 44 L78 36 L82 46 L56 54 Z" fill="#ffd9a0"/><rect x="8" y="80" width="84" height="4" rx="2" fill="rgba(0,0,0,.45)"/></svg>
+            </div>
+            <div class="portal-body">
+              <p class="portal-genre">Action · Combos · Endless Waves</p>
+              <h3>Skyline Street Brawler — Deluxe</h3>
+              <p class="desc">Street fighting on the night block, upgraded. Punch, kick, and block through endless waves — build your combo to 8+ and every hit lands double. Clear a wave to get some health back.</p>
+              <ul class="portal-meta"><li>1 player</li><li>Punch · Kick · Block</li><li>Touch controls</li></ul>
+              <button class="portal-play" type="button" data-game="brawler">▶ Play Here — Upgraded</button>
+              <a class="portal-full" href="https://muse.ai/s/skyline-street-brawler-action-game-xzg6f9uosxlxaf/HonBAUc9vy_-fN1h1LJpJRoAXel-d7Mu1J6wOSugGVo" target="_blank" rel="noopener noreferrer">Open the original full-screen version ↗</a>
+            </div>
+          </article>
+
+          <article class="portal-game featured">
+            <div class="portal-art art-fight">
+              <span class="portal-badge">Featured · Upgraded</span>
+              <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L58 30 L84 30 L63 46 L71 72 L50 57 L29 72 L37 46 L16 30 L42 30 Z" fill="#f7c948" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="portal-body">
+              <p class="portal-genre">Action Drama · 3 Stages · Boss Fight</p>
+              <h3>Skyline: Fight for the Block — Deluxe</h3>
+              <p class="desc">The Vipers trashed the shop and grabbed Dre. Upgraded fight: punch, kick, block, and dash through The Block and The Alley — then face King Viper. Block his charge and counter while he recovers.</p>
+              <ul class="portal-meta"><li>1 player</li><li>Story mode</li><li>Boss: King Viper</li></ul>
+              <button class="portal-play" type="button" data-game="fight">▶ Play Here — Upgraded</button>
+              <a class="portal-full" href="https://muse.ai/s/skyline-fight-for-the-block-action-kxv6bxlgxy618i/POLk5CQ57pNh34yJZ0t_Xpq6t8LwkqaiFm4iLNufNf0" target="_blank" rel="noopener noreferrer">Open the original full-screen version ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="stage" id="game-stage" hidden>
+          <div class="stage-bar">
+            <h3 class="stage-title"><small id="stage-kicker">Now playing</small><span id="stage-name">Skyline Defender — Deluxe</span></h3>
+            <div class="stage-hud" aria-live="polite">
+              <span id="hud-score">Score 0</span>
+              <span id="hud-lives">Lives 3</span>
+              <span id="hud-wave">Wave 1</span>
+              <span id="hud-extra">Best 0</span>
+            </div>
+            <div class="stage-tools">
+              <button class="stage-tool" id="stage-pause" type="button">Pause</button>
+              <button class="stage-tool" id="stage-sound" type="button" aria-pressed="true">Sound: On</button>
+              <button class="stage-tool" id="stage-close" type="button">Close ✕</button>
+            </div>
+          </div>
+          <div class="stage-screen">
+            <canvas id="game-canvas" width="960" height="540" aria-label="Game screen. Play with the on-screen buttons or your keyboard."></canvas>
+            <div class="stage-overlay" id="stage-overlay">
+              <div>
+                <h3 id="overlay-title">Skyline Defender — Deluxe</h3>
+                <p id="overlay-text"></p>
+                <button class="stage-start" id="stage-start" type="button">▶ Start game</button>
+              </div>
+            </div>
+          </div>
+          <div class="touch-controls" id="touch-controls"></div>
+          <p class="stage-help" id="stage-help"></p>
+        </div>
+
+        <p class="portal-foot">© 2026 Zachary Larue — Skyline Event Rentals · All games are free to play in your browser — the upgraded versions play right on this page.</p>
+      </div>
+      <span id="play-our-game" aria-hidden="true"></span>
+    </section>
+
+    <footer>
+      <span>Skyline Event Rentals · Philadelphia area</span>
+      <span><a href="tel:+18444380762">Call</a> or <a href="sms:+18444380762">text</a> (844) 438-0762 · <a href="mailto:info@skylineeventrentals.org">Email info@skylineeventrentals.org</a><br><a href="https://www.paypal.com/paypalme/5SCQLZAT75HTY" target="_blank" rel="noopener noreferrer">PayPal</a></span>
+      <span>Supplier and market research dated September 20, 2026</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
+  <div class="lightbox" id="flyer-lightbox" hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="flyer-lightbox-caption">
+      <div class="lightbox-image-wrap">
+        <img id="flyer-lightbox-image" src="assets/flyer-rentals.png" alt="">
+      </div>
+      <p class="lightbox-caption" id="flyer-lightbox-caption"></p>
+      <button class="lightbox-close" id="flyer-lightbox-close" type="button" aria-label="Close enlarged flyer">×</button>
+    </div>
+  </div>
+
+  <script>
+    const phoneInput = document.getElementById('phone');
+    const toast = document.getElementById('toast');
+    const savedPhone = '(844) 438-0762';
+    const flyerLightbox = document.getElementById('flyer-lightbox');
+    const flyerLightboxImage = document.getElementById('flyer-lightbox-image');
+    const flyerLightboxCaption = document.getElementById('flyer-lightbox-caption');
+    const flyerLightboxClose = document.getElementById('flyer-lightbox-close');
+    let lastFlyerTrigger = null;
+    const postTemplates = new Map(
+      [...document.querySelectorAll('.post-text')].map((post) => [post.id, post.textContent])
+    );
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    phoneInput.addEventListener('input', () => {
+      const phone = phoneInput.value.trim() || savedPhone;
+      postTemplates.forEach((template, id) => {
+        document.getElementById(id).textContent = template.replaceAll(savedPhone, phone);
+      });
+    });
+
+    function openFlyer(button) {
+      lastFlyerTrigger = button;
+      flyerLightboxImage.src = button.dataset.flyerSrc;
+      flyerLightboxImage.alt = button.dataset.flyerAlt;
+      flyerLightboxCaption.textContent = button.dataset.flyerCaption;
+      flyerLightbox.hidden = false;
+      document.body.classList.add('lightbox-open');
+      flyerLightboxClose.focus();
+    }
+
+    function closeFlyer() {
+      flyerLightbox.hidden = true;
+      document.body.classList.remove('lightbox-open');
+      if (lastFlyerTrigger) lastFlyerTrigger.focus();
+    }
+
+    document.querySelectorAll('.flyer-thumb').forEach((button) => {
+      button.addEventListener('click', () => openFlyer(button));
+    });
+
+    flyerLightboxClose.addEventListener('click', closeFlyer);
+    flyerLightbox.addEventListener('click', (event) => {
+      if (event.target === flyerLightbox) closeFlyer();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !flyerLightbox.hidden) closeFlyer();
+    });
+
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const source = document.getElementById(button.dataset.copy);
+        try {
+          await navigator.clipboard.writeText(source.textContent);
+          showToast('Post copied with contact details');
+        } catch (error) {
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          showToast('Text selected — use Copy');
+        }
+      });
+    });
+
+    const cart = new Map();
+    const cartItems = document.getElementById('cart-items');
+    const cartEmpty = document.getElementById('cart-empty');
+    const cartCount = document.getElementById('cart-count');
+    const cartTotal = document.getElementById('cart-total');
+    const cartDelivery = document.getElementById('cart-delivery');
+    const DELIVERY_FEE_CENTS = 10500;
+    const paypalCheckout = document.getElementById('paypal-checkout');
+    const paypalNote = document.getElementById('paypal-note');
+
+    function formatMoney(cents) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD'
+      }).format(cents / 100);
+    }
+
+    function renderCart() {
+      cartItems.replaceChildren();
+      let itemCount = 0;
+      let totalCents = 0;
+
+      cart.forEach((item, key) => {
+        itemCount += item.quantity;
+        totalCents += item.priceCents * item.quantity;
+
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+
+        const name = document.createElement('span');
+        name.className = 'cart-item-name';
+        name.textContent = item.name;
+
+        const price = document.createElement('span');
+        price.className = 'cart-item-price';
+        price.textContent = formatMoney(item.priceCents * item.quantity);
+
+        const controls = document.createElement('div');
+        controls.className = 'cart-item-controls';
+
+        const minus = document.createElement('button');
+        minus.className = 'cart-step';
+        minus.type = 'button';
+        minus.textContent = '−';
+        minus.setAttribute('aria-label', `Remove ${item.step} ${item.name}`);
+        minus.addEventListener('click', () => changeCartQuantity(key, -item.step));
+
+        const quantity = document.createElement('span');
+        quantity.className = 'cart-quantity';
+        quantity.textContent = item.quantity;
+        quantity.setAttribute('aria-label', `${item.quantity} in cart`);
+
+        const plus = document.createElement('button');
+        plus.className = 'cart-step';
+        plus.type = 'button';
+        plus.textContent = '+';
+        plus.setAttribute('aria-label', `Add ${item.step} ${item.name}`);
+        plus.addEventListener('click', () => changeCartQuantity(key, item.step));
+
+        controls.append(minus, quantity, plus);
+
+        const remove = document.createElement('button');
+        remove.className = 'cart-remove';
+        remove.type = 'button';
+        remove.textContent = 'Remove';
+        remove.setAttribute('aria-label', `Remove ${item.name} from cart`);
+        remove.addEventListener('click', () => {
+          cart.delete(key);
+          renderCart();
+        });
+
+        row.append(name, price, controls, remove);
+        cartItems.append(row);
+      });
+
+      cartEmpty.hidden = cart.size > 0;
+      cartCount.textContent = `${itemCount} ${itemCount === 1 ? 'item' : 'items'}`;
+      const deliveryCents = cart.size > 0 ? DELIVERY_FEE_CENTS : 0;
+      cartDelivery.hidden = deliveryCents === 0;
+      const grandTotalCents = totalCents + deliveryCents;
+      cartTotal.textContent = formatMoney(grandTotalCents);
+
+      if (grandTotalCents > 0 && grandTotalCents % 100 === 0) {
+        const paypalAmount = String(grandTotalCents / 100);
+        paypalCheckout.href = `https://www.paypal.com/paypalme/5SCQLZAT75HTY/${paypalAmount}`;
+        paypalCheckout.setAttribute('aria-disabled', 'false');
+        paypalNote.textContent = 'PayPal opens with your exact cart total.';
+      } else {
+        paypalCheckout.href = 'https://www.paypal.com/paypalme/5SCQLZAT75HTY/0';
+        paypalCheckout.setAttribute('aria-disabled', 'true');
+        paypalNote.textContent = grandTotalCents > 0 ? 'Adjust quantities to a whole-dollar total before checkout.' : 'PayPal opens with your exact cart total.';
+      }
+    }
+
+    function changeCartQuantity(key, amount) {
+      const item = cart.get(key);
+      if (!item) return;
+      item.quantity += amount;
+      if (item.quantity < 1) cart.delete(key);
+      renderCart();
+    }
+
+    document.querySelectorAll('.add-cart-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const quantityInput = document.getElementById(button.dataset.qty);
+        const max = Number(quantityInput.max) || 999;
+        const step = Number(button.dataset.step) || 1;
+        const minimum = Number(quantityInput.min) || step;
+        const enteredQuantity = Math.floor(Number(quantityInput.value) || minimum);
+        const quantity = Math.min(max, Math.max(minimum, Math.floor(enteredQuantity / step) * step));
+        quantityInput.value = quantity;
+
+        const existing = cart.get(button.dataset.product);
+        if (existing) {
+          existing.quantity = Math.min(max, existing.quantity + quantity);
+        } else {
+          cart.set(button.dataset.product, {
+            name: button.dataset.name,
+            priceCents: Number(button.dataset.priceCents),
+            quantity,
+            step
+          });
+        }
+        renderCart();
+        showToast(`${button.dataset.name} added to cart`);
+      });
+    });
+
+    paypalCheckout.addEventListener('click', (event) => {
+      if (paypalCheckout.getAttribute('aria-disabled') === 'true') {
+        event.preventDefault();
+        showToast('Add an item before checkout');
+      }
+    });
+
+    // Employment application form
+    const appForm = document.getElementById('employment-application');
+    const appStatus = document.getElementById('app-status');
+    const appPosition = document.getElementById('app-position');
+
+    document.querySelectorAll('[data-apply-position]').forEach((link) => {
+      link.addEventListener('click', () => {
+        appPosition.value = link.dataset.applyPosition;
+      });
+    });
+
+    function appValue(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    }
+
+    function buildApplicationText() {
+      const lines = [
+        'EMPLOYMENT APPLICATION — Skyline Home and Commercial Cleaning',
+        '',
+        'Job I\'m applying for: ' + (appValue('app-position') || '(not picked)'),
+        'City and state I live in: ' + appValue('app-city-state'),
+        'Valid driver\'s license: ' + appValue('app-license-valid'),
+        'Can pass a PATCH + FBI background check: ' + appValue('app-background-check'),
+        'Full name: ' + appValue('app-name'),
+        'Phone (text OK): ' + appValue('app-phone'),
+        'Email: ' + appValue('app-email'),
+        'Town / city I live in: ' + appValue('app-town'),
+        '18 or older: ' + appValue('app-age'),
+        'Reliable transportation: ' + appValue('app-transport'),
+        'Driver\'s license: ' + (appValue('app-license') || '(not answered)'),
+        'Earliest I can start: ' + (appValue('app-start') || '(not answered)'),
+        'Availability (days / hours): ' + appValue('app-availability'),
+        'Relevant experience: ' + (appValue('app-experience') || '(none listed)'),
+        'Anything else: ' + (appValue('app-notes') || '(nothing added)')
+      ];
+      return lines.join('\n');
+    }
+
+    function validateApplication() {
+      const required = [
+        ['app-position', 'the job you\'re applying for'],
+        ['app-city-state', 'the city and state you live in'],
+        ['app-license-valid', 'whether you have a valid driver\'s license'],
+        ['app-background-check', 'whether you can pass a PATCH + FBI background check'],
+        ['app-name', 'your full name'],
+        ['app-phone', 'your phone number'],
+        ['app-email', 'your email'],
+        ['app-town', 'the town you live in'],
+        ['app-age', 'whether you are 18 or older'],
+        ['app-transport', 'whether you have reliable transportation'],
+        ['app-availability', 'your availability']
+      ];
+      const missing = required.filter(([id]) => !appValue(id));
+      return missing;
+    }
+
+    if (appForm) {
+      const sendLink = document.getElementById('app-send-link');
+      const manualBox = document.getElementById('app-manual');
+      const manualText = document.getElementById('app-manual-text');
+
+      function applicationMailto() {
+        const subject = 'Application: ' + (appValue('app-position') || 'Skyline job') + (appValue('app-name') ? ' — ' + appValue('app-name') : '');
+        return 'mailto:info@skylineeventrentals.org?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildApplicationText());
+      }
+
+      function refreshSendLink() {
+        if (sendLink) sendLink.href = applicationMailto();
+      }
+
+      function showManualBox() {
+        if (manualBox && manualText) {
+          manualText.value = buildApplicationText();
+          manualBox.hidden = false;
+        }
+      }
+
+      function showMissing(missing, suffix) {
+        appStatus.className = 'app-status error';
+        appStatus.textContent = 'Almost done — please fill in: ' + missing.map(([, label]) => label).join(', ') + (suffix || '.');
+        document.getElementById(missing[0][0]).focus();
+      }
+
+      // Keep the send link's email current as the applicant types, so the
+      // address, subject, and full application are already on the link
+      // itself when they tap it.
+      appForm.addEventListener('input', refreshSendLink);
+      appForm.addEventListener('change', refreshSendLink);
+      refreshSendLink();
+
+      // Pressing Enter inside a field must never reload the page and lose
+      // the application — point the applicant at the send link instead.
+      appForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const missing = validateApplication();
+        if (missing.length) {
+          showMissing(missing);
+          return;
+        }
+        appStatus.className = 'app-status ok';
+        appStatus.textContent = 'Your application is ready — tap “Send my application by email” and it opens in your email app, filled in and ready to send.';
+        if (sendLink) sendLink.focus();
+      });
+
+      // The send control is a real link the applicant taps themselves, so
+      // the email app opens even in email-app browsers and embedded page
+      // views that ignore a script-triggered click on a temporary link.
+      // Validate on tap; block the tap only when something required is
+      // missing or the email address is malformed.
+      if (sendLink) {
+        sendLink.addEventListener('click', (event) => {
+          const missing = validateApplication();
+          if (missing.length) {
+            event.preventDefault();
+            showMissing(missing);
+            return;
+          }
+          const emailEl = document.getElementById('app-email');
+          if (emailEl && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
+            event.preventDefault();
+            appStatus.className = 'app-status error';
+            appStatus.textContent = 'That email doesn\'t look right — please check it and try again.';
+            emailEl.focus();
+            return;
+          }
+          refreshSendLink();
+          appStatus.className = 'app-status ok';
+          appStatus.textContent = 'Opening your email app with your application filled in — just hit Send there to finish applying. If your email app doesn\'t open, use “Copy my application” instead.';
+        });
+      }
+
+      document.getElementById('app-copy-btn').addEventListener('click', async () => {
+        const missing = validateApplication();
+        if (missing.length) {
+          showMissing(missing, ' before copying.');
+          return;
+        }
+        const text = buildApplicationText();
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (error) {
+          // Clipboard permission is often denied in embedded page views —
+          // fall back to selecting the application text in a field and
+          // copying that selection instead.
+          showManualBox();
+          if (manualText) {
+            manualText.focus();
+            manualText.select();
+            try { copied = document.execCommand('copy'); } catch (copyError) { copied = false; }
+          }
+        }
+        if (copied) {
+          appStatus.className = 'app-status ok';
+          appStatus.textContent = 'Application copied — paste it into an email to info@skylineeventrentals.org and send it.';
+          showToast('Application copied');
+        } else {
+          showManualBox();
+          if (manualText) {
+            manualText.focus();
+            manualText.select();
+          }
+          appStatus.className = 'app-status error';
+          appStatus.textContent = 'Copy was blocked in this browser — your application is written out in the box below. Select all of it, copy it, and email it to info@skylineeventrentals.org.';
+        }
+      });
+    }
+
+    // If the page was opened from a link straight to a section (for
+    // example an emailed link to the application form), make sure that
+    // section ends up in view even when the page view restores to the top.
+    try {
+      const anchorId = window.location.hash ? window.location.hash.slice(1) : '';
+      if (anchorId) {
+        const anchorTarget = document.getElementById(anchorId);
+        if (anchorTarget) {
+          setTimeout(() => { anchorTarget.scrollIntoView(); }, 400);
+        }
+      }
+    } catch (anchorError) { /* an anchor jump is a nicety, never a blocker */ }
+
+    renderCart();
+  </script>
+  <script>
+  // ===== Skyline Arcade — upgraded in-page games (Deluxe) =====
+  (function () {
+    var canvas = document.getElementById('game-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var W = 960, H = 540;
+    var stage = document.getElementById('game-stage');
+    var overlay = document.getElementById('stage-overlay');
+    var overlayTitle = document.getElementById('overlay-title');
+    var overlayText = document.getElementById('overlay-text');
+    var startBtn = document.getElementById('stage-start');
+    var stageName = document.getElementById('stage-name');
+    var stageKicker = document.getElementById('stage-kicker');
+    var hudScore = document.getElementById('hud-score');
+    var hudLives = document.getElementById('hud-lives');
+    var hudWave = document.getElementById('hud-wave');
+    var hudExtra = document.getElementById('hud-extra');
+    var helpEl = document.getElementById('stage-help');
+    var touchEl = document.getElementById('touch-controls');
+    var pauseBtn = document.getElementById('stage-pause');
+    var soundBtn = document.getElementById('stage-sound');
+    var closeBtn = document.getElementById('stage-close');
+
+    var GAMES = {
+      defender: {
+        name: 'Skyline Defender — Deluxe', kicker: 'Space Shooter · Upgraded',
+        intro: 'Blast asteroids and red drones through rising waves. Chain kills to build your combo multiplier, grab power-ups, and beat your best score.',
+        help: '<strong>Move:</strong> Arrow keys, WASD, mouse, or drag on the screen. <strong>Fire:</strong> auto-fire is on — hold Space or FIRE for a faster burst. <strong>Power-ups:</strong> ★ triple shot · S shield · + extra life. Red drones shoot back from Wave 2.'
+      },
+      brawler: {
+        name: 'Skyline Street Brawler — Deluxe', kicker: 'Beat ’Em Up · Upgraded',
+        intro: 'Clear wave after wave on the night block. Punch, kick, and block — build your combo and don’t let the street take you down.',
+        help: '<strong>Move:</strong> Arrow keys or WASD. <strong>Punch:</strong> J or PUNCH. <strong>Kick:</strong> K or KICK — longer reach, slower. <strong>Block:</strong> hold L or BLOCK. Build your combo to 8+ and every hit does double damage. Clearing a wave restores some health.'
+      },
+      fight: {
+        name: 'Fight for the Block — Deluxe', kicker: 'Story Mode · Upgraded',
+        intro: 'The Vipers trashed the shop and grabbed Dre. Fight through The Block and The Alley, then take on King Viper himself to win the block back.',
+        help: '<strong>Move:</strong> Arrow keys or WASD. <strong>Punch:</strong> J · <strong>Kick:</strong> K · <strong>Block:</strong> hold L · <strong>Dash:</strong> hold Shift. Clear Stage 1 and Stage 2, then face King Viper — when he charges, block, then counter while he’s winded.'
+      }
+    };
+
+    var mode = null, running = false, paused = false, over = false;
+    var rafId = null, lastT = 0, lastTrigger = null;
+    var keys = {};
+    var best = { defender: 0, brawler: 0, fight: 0 };
+    var parts = [];
+    var pointer = { active: false, x: W / 2, y: H - 80 };
+    var soundOn = true, audioCtx = null;
+
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function beep(freq, dur, type, vol) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type || 'square'; o.frequency.value = freq;
+        g.gain.value = vol || 0.045;
+        o.connect(g); g.connect(audioCtx.destination);
+        var t = audioCtx.currentTime;
+        g.gain.setValueAtTime(g.gain.value, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.08));
+        o.start(t); o.stop(t + (dur || 0.08));
+      } catch (e) { /* sound is optional */ }
+    }
+    function burst(x, y, color, n, speed) {
+      for (var i = 0; i < (n || 12); i++) {
+        var a = Math.random() * Math.PI * 2, s = (speed || 160) * (0.3 + Math.random());
+        parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 40, life: 0.45 + Math.random() * 0.35, max: 0.8, color: color, size: 2 + Math.random() * 3 });
+      }
+    }
+    function stepParts(dt) {
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var p = parts[i]; p.life -= dt;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt;
+      }
+    }
+    function drawParts() {
+      parts.forEach(function (p) {
+        ctx.globalAlpha = Math.max(0, p.life / p.max);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    // ---------- Defender ----------
+    var D = null;
+    function defenderReset() {
+      parts = [];
+      D = { score: 0, lives: 3, wave: 1, chain: 0, mult: 1, comboT: 0,
+        ship: { x: W / 2, y: H - 80, shield: 0, spread: 0, invuln: 0 },
+        bullets: [], ebullets: [], foes: [], powers: [], stars: [],
+        fireT: 0, spawnT: 0.4, spawnLeft: 8, banner: 'WAVE 1', bannerT: 2 };
+      for (var i = 0; i < 90; i++) D.stars.push({ x: Math.random() * W, y: Math.random() * H, s: 0.5 + Math.random() * 1.8, v: 24 + Math.random() * 70 });
+    }
+    function spawnFoe() {
+      var drone = D.wave >= 2 && Math.random() < 0.38;
+      var r = drone ? 15 : 17 + Math.random() * 14;
+      var pts = [], n = 9;
+      for (var i = 0; i < n; i++) { var a = (i / n) * Math.PI * 2, rr = r * (0.75 + Math.random() * 0.4); pts.push({ x: Math.cos(a) * rr, y: Math.sin(a) * rr }); }
+      D.foes.push({ x: 40 + Math.random() * (W - 80), y: -30, vx: (Math.random() - 0.5) * 30, vy: 58 + D.wave * 9 + Math.random() * 26, r: r, hp: drone ? 1 : 2, type: drone ? 'drone' : 'rock', rot: Math.random() * 6, vr: (Math.random() - 0.5) * 1.6, shootT: 1 + Math.random() * 1.6, pts: pts, ph: Math.random() * 6 });
+      D.spawnLeft--;
+    }
+    function dropPower(x, y) {
+      var roll = Math.random();
+      var type = roll < 0.45 ? 'spread' : (roll < 0.85 ? 'shield' : 'life');
+      if (type === 'life' && D.lives >= 5) type = 'spread';
+      D.powers.push({ x: x, y: y, type: type });
+    }
+    function hitShip() {
+      var s = D.ship;
+      if (s.invuln > 0) return;
+      if (s.shield > 0) { s.shield = 0; s.invuln = 1; burst(s.x, s.y, '#46cce0', 14, 200); beep(700, 0.1, 'triangle', 0.06); return; }
+      D.lives--; s.invuln = 2; D.chain = 0; D.mult = 1;
+      burst(s.x, s.y, '#ef8378', 22, 240); beep(110, 0.25, 'sawtooth', 0.07);
+      if (D.lives <= 0) { D.lives = 0; gameOver(false); }
+    }
+    function stepDefender(dt) {
+      var s = D.ship;
+      D.stars.forEach(function (st) { st.y += st.v * dt; if (st.y > H) { st.y = -2; st.x = Math.random() * W; } });
+      var sp = 350;
+      if (keys.left) s.x -= sp * dt;
+      if (keys.right) s.x += sp * dt;
+      if (keys.up) s.y -= sp * dt;
+      if (keys.down) s.y += sp * dt;
+      if (pointer.active) { s.x += (pointer.x - s.x) * Math.min(1, dt * 14); s.y += (pointer.y - s.y) * Math.min(1, dt * 14); }
+      s.x = clamp(s.x, 24, W - 24); s.y = clamp(s.y, H * 0.35, H - 30);
+      if (s.invuln > 0) s.invuln -= dt;
+      if (s.spread > 0) s.spread -= dt;
+      if (D.comboT > 0) { D.comboT -= dt; if (D.comboT <= 0) { D.chain = 0; D.mult = 1; } }
+      if (D.bannerT > 0) D.bannerT -= dt;
+      // fire (auto-fire, faster while held)
+      D.fireT -= dt;
+      var rate = (keys.fire) ? 0.09 : 0.16;
+      if (D.fireT <= 0) {
+        D.fireT = rate;
+        D.bullets.push({ x: s.x, y: s.y - 20 });
+        if (s.spread > 0) { D.bullets.push({ x: s.x - 13, y: s.y - 12, vx: -70 }); D.bullets.push({ x: s.x + 13, y: s.y - 12, vx: 70 }); }
+        beep(880, 0.04, 'square', 0.02);
+      }
+      // spawn
+      if (D.spawnLeft > 0) { D.spawnT -= dt; if (D.spawnT <= 0 && D.foes.length < 7) { spawnFoe(); D.spawnT = Math.max(0.35, 0.95 - D.wave * 0.06); } }
+      // bullets
+      for (var i = D.bullets.length - 1; i >= 0; i--) { var b = D.bullets[i]; b.y -= 580 * dt; b.x += (b.vx || 0) * dt; if (b.y < -12 || b.x < -12 || b.x > W + 12) D.bullets.splice(i, 1); }
+      for (var j = D.ebullets.length - 1; j >= 0; j--) { var eb = D.ebullets[j]; eb.x += eb.vx * dt; eb.y += eb.vy * dt; if (eb.y > H + 12) { D.ebullets.splice(j, 1); continue; } if (Math.hypot(eb.x - s.x, eb.y - s.y) < 20) { D.ebullets.splice(j, 1); hitShip(); } }
+      // foes
+      for (var k = D.foes.length - 1; k >= 0; k--) {
+        var f = D.foes[k];
+        f.ph += dt * 2;
+        f.x += (f.vx + (f.type === 'drone' ? Math.sin(f.ph) * 36 : 0)) * dt;
+        f.y += f.vy * dt; f.rot += f.vr * dt;
+        if (f.x < f.r) f.x = f.r; if (f.x > W - f.r) f.x = W - f.r;
+        if (f.type === 'drone') { f.shootT -= dt; if (f.shootT <= 0 && f.y > 10 && f.y < H * 0.6) { f.shootT = 1.5 + Math.random(); var dx = s.x - f.x, dy = s.y - f.y, m = Math.hypot(dx, dy) || 1; D.ebullets.push({ x: f.x, y: f.y + 12, vx: dx / m * 150, vy: dy / m * 230 }); beep(300, 0.05, 'square', 0.02); } }
+        if (f.y > H + 40) { D.foes.splice(k, 1); continue; }
+        if (Math.hypot(f.x - s.x, f.y - s.y) < f.r + 15) { burst(f.x, f.y, '#f5cd62', 14, 200); D.foes.splice(k, 1); hitShip(); continue; }
+        for (var q = D.bullets.length - 1; q >= 0; q--) {
+          var bb = D.bullets[q];
+          if (Math.hypot(bb.x - f.x, bb.y - f.y) < f.r + 5) {
+            D.bullets.splice(q, 1); f.hp--;
+            if (f.hp <= 0) {
+              D.chain++; D.comboT = 2.2; D.mult = Math.min(8, 1 + Math.floor(D.chain / 4));
+              D.score += (f.type === 'drone' ? 100 : 50) * D.mult;
+              burst(f.x, f.y, f.type === 'drone' ? '#ef8378' : '#c9a37e', 16, 220);
+              beep(f.type === 'drone' ? 520 : 200, 0.09, 'square', 0.05);
+              if (Math.random() < 0.16) dropPower(f.x, f.y);
+              D.foes.splice(k, 1);
+            } else beep(340, 0.04, 'square', 0.03);
+            break;
+          }
+        }
+      }
+      // power-ups
+      for (var pI = D.powers.length - 1; pI >= 0; pI--) {
+        var pw = D.powers[pI]; pw.y += 95 * dt;
+        if (pw.y > H + 20) { D.powers.splice(pI, 1); continue; }
+        if (Math.hypot(pw.x - s.x, pw.y - s.y) < 30) {
+          if (pw.type === 'spread') s.spread = 10;
+          else if (pw.type === 'shield') s.shield = 1;
+          else D.lives = Math.min(5, D.lives + 1);
+          D.score += 25; beep(980, 0.12, 'triangle', 0.06);
+          burst(pw.x, pw.y, '#f7c948', 10, 150);
+          D.powers.splice(pI, 1);
+        }
+      }
+      if (D.spawnLeft <= 0 && D.foes.length === 0 && !over) { D.wave++; D.spawnLeft = 8 + D.wave * 2; D.banner = 'WAVE ' + D.wave; D.bannerT = 1.8; D.spawnT = 0.6; beep(660, 0.15, 'triangle', 0.06); }
+      stepParts(dt);
+    }
+    function drawDefender() {
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#04121f'); g.addColorStop(1, '#0a3049');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#fff';
+      D.stars.forEach(function (st) { ctx.globalAlpha = 0.35 + st.s * 0.3; ctx.fillRect(st.x, st.y, st.s, st.s); });
+      ctx.globalAlpha = 1;
+      // power-ups
+      D.powers.forEach(function (pw) {
+        ctx.beginPath(); ctx.arc(pw.x, pw.y, 13, 0, 7);
+        ctx.fillStyle = pw.type === 'spread' ? '#f7c948' : (pw.type === 'shield' ? '#46cce0' : '#62c8a9'); ctx.fill();
+        ctx.fillStyle = '#0a0a0a'; ctx.font = '800 14px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(pw.type === 'spread' ? '★' : (pw.type === 'shield' ? 'S' : '+'), pw.x, pw.y + 1);
+      });
+      // foes
+      D.foes.forEach(function (f) {
+        ctx.save(); ctx.translate(f.x, f.y);
+        if (f.type === 'drone') {
+          ctx.rotate(Math.sin(f.ph) * 0.2);
+          ctx.fillStyle = '#bc493d';
+          ctx.beginPath(); ctx.moveTo(0, 16); ctx.lineTo(15, -8); ctx.lineTo(0, -15); ctx.lineTo(-15, -8); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#ffd9a0'; ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, 7); ctx.fill();
+        } else {
+          ctx.rotate(f.rot);
+          ctx.fillStyle = f.hp === 2 ? '#8a6f52' : '#a5875f';
+          ctx.beginPath();
+          f.pts.forEach(function (pt, i) { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.arc(-f.r * 0.25, -f.r * 0.15, f.r * 0.28, 0, 7); ctx.fill();
+        }
+        ctx.restore();
+      });
+      // bullets
+      ctx.fillStyle = '#f7c948';
+      D.bullets.forEach(function (b) { ctx.fillRect(b.x - 2.5, b.y - 9, 5, 13); });
+      ctx.fillStyle = '#f5955f';
+      D.ebullets.forEach(function (b) { ctx.beginPath(); ctx.arc(b.x, b.y, 5, 0, 7); ctx.fill(); });
+      // ship
+      var s = D.ship;
+      ctx.save(); ctx.translate(s.x, s.y);
+      if (s.invuln > 0 && Math.floor(s.invuln * 12) % 2 === 0) ctx.globalAlpha = 0.35;
+      ctx.fillStyle = '#ed7a3b';
+      ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(-6, 14); ctx.lineTo(6, 14); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f7c948'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, -24); ctx.lineTo(17, 14); ctx.lineTo(6, 9); ctx.lineTo(-6, 9); ctx.lineTo(-17, 14); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0b3447'; ctx.beginPath(); ctx.arc(0, -6, 6, 0, 7); ctx.fill();
+      ctx.restore();
+      if (s.shield > 0) { ctx.strokeStyle = '#46cce0'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(s.x, s.y, 30, 0, 7); ctx.stroke(); }
+      drawParts();
+      if (D.bannerT > 0) { ctx.fillStyle = '#fff'; ctx.font = '700 38px "Bitter", serif'; ctx.textAlign = 'center'; ctx.fillText(D.banner, W / 2, 120); }
+      if (D.mult > 1) { ctx.fillStyle = '#f7c948'; ctx.font = '800 22px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'left'; ctx.fillText('COMBO ×' + D.mult, 20, 42); }
+      if (s.spread > 0) { ctx.fillStyle = '#f7c948'; ctx.font = '700 16px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'left'; ctx.fillText('TRIPLE SHOT ' + Math.ceil(s.spread) + 's', 20, H - 18); }
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    }
+
+    // ---------- Fighters (Brawler + Fight for the Block) ----------
+    var F = null;
+    function makeFighter(x, y, skin, shirt, hp, scale) {
+      return { x: x, y: y, vx: 0, face: 1, hp: hp, maxhp: hp, scale: scale || 1, skin: skin, shirt: shirt, attack: 0, attackType: '', atkCd: 0, hurt: 0, block: false, dead: false, aiT: 0.5 + Math.random() * 0.7, walkPh: Math.random() * 6, speed: 55, dmg: 7, winded: 0, isBoss: false, isPlayer: false };
+    }
+    function fighterReset(story) {
+      parts = [];
+      F = { story: story, score: 0, combo: 0, comboT: 0, wave: 1, stage: 1, enemies: [], spawnLeft: 0, spawnT: 0.5, stateT: 0, banner: '' };
+      F.player = makeFighter(170, 400, '#ffd9a0', '#f7c948', 100, 1);
+      F.player.isPlayer = true;
+      startFighterWave();
+    }
+    function startFighterWave() {
+      F.enemies = F.enemies.filter(function (e) { return !e.dead; });
+      if (F.story) {
+        if (F.stage === 1) { F.spawnLeft = 3; F.banner = 'STAGE 1 — THE BLOCK'; }
+        else if (F.stage === 2) { F.spawnLeft = 4; F.banner = 'STAGE 2 — THE ALLEY'; }
+        else { F.spawnLeft = 0; F.banner = 'FINAL — KING VIPER'; spawnBoss(); }
+      } else { F.spawnLeft = 2 + F.wave; F.banner = 'WAVE ' + F.wave; }
+      F.stateT = 1.7; F.spawnT = 0.6;
+    }
+    function spawnBoss() {
+      var b = makeFighter(780, 400, '#e8c39e', '#5b2a86', 260, 1.28);
+      b.isBoss = true; b.speed = 74; b.dmg = 13;
+      F.enemies.push(b);
+    }
+    function spawnEnemy() {
+      var hp, speed, dmg, shirt;
+      if (F.story) { hp = F.stage === 2 ? 55 : 45; speed = F.stage === 2 ? 64 : 54; dmg = 8; shirt = '#3f9e4d'; }
+      else { hp = 35 + F.wave * 6; speed = 50 + F.wave * 5; dmg = 6 + Math.min(6, F.wave); shirt = '#bc493d'; }
+      var e = makeFighter(905 + Math.random() * 30, 335 + Math.random() * 120, '#f0b48a', shirt, hp, 1);
+      e.speed = speed + Math.random() * 18; e.dmg = dmg;
+      F.enemies.push(e); F.spawnLeft--;
+    }
+    function damageEnemy(e, dmg, type) {
+      var mult = F.combo >= 8 ? 2 : 1;
+      e.hp -= dmg * mult; e.hurt = 0.2; e.x += F.player.face * 9;
+      F.combo++; F.comboT = 1.8; F.score += (type === 'kick' ? 30 : 20) * mult;
+      beep(type === 'kick' ? 200 : 480, 0.06, 'square', 0.05);
+      burst(e.x, e.y - 70, '#ffd9a0', 5, 130);
+      if (e.hp <= 0) {
+        e.dead = true; F.score += e.isBoss ? 1000 : 150;
+        burst(e.x, e.y - 60, e.isBoss ? '#c77dff' : '#ef8378', 22, 240);
+        beep(90, 0.22, 'sawtooth', 0.07);
+      }
+    }
+    function fighterAttack(type) {
+      if (mode === 'defender' || !F || !running || paused || over) return;
+      var p = F.player;
+      if (p.atkCd > 0 || p.block || p.hp <= 0) return;
+      p.attack = type === 'kick' ? 0.24 : 0.16; p.attackType = type;
+      p.atkCd = type === 'kick' ? 0.42 : 0.27;
+      var range = type === 'kick' ? 82 : 64, dmg = type === 'kick' ? 14 : 10;
+      beep(type === 'kick' ? 240 : 340, 0.04, 'square', 0.03);
+      F.enemies.forEach(function (e) {
+        if (!e.dead && (e.x - p.x) * p.face > 0 && Math.abs(e.x - p.x) <= range && Math.abs(e.y - p.y) < 52) damageEnemy(e, dmg, type);
+      });
+    }
+    function enemyHitPlayer(e) {
+      var p = F.player;
+      var facingEnemy = (e.x - p.x) * p.face > 0;
+      if (p.block && facingEnemy) {
+        p.hp -= 1; p.x -= e.face * 7; beep(180, 0.07, 'triangle', 0.06);
+        burst(p.x + p.face * 20, p.y - 72, '#46cce0', 5, 120);
+      } else {
+        p.hp -= e.dmg; p.hurt = 0.28; F.combo = 0; F.comboT = 0;
+        burst(p.x, p.y - 70, '#ef8378', 10, 180); beep(120, 0.14, 'sawtooth', 0.06);
+      }
+      if (p.hp <= 0) { p.hp = 0; burst(p.x, p.y - 60, '#f7c948', 26, 260); gameOver(false); }
+    }
+    function stepFighter(dt) {
+      var p = F.player;
+      if (F.comboT > 0) { F.comboT -= dt; if (F.comboT <= 0) F.combo = 0; }
+      if (F.stateT > 0) F.stateT -= dt;
+      if (F.spawnLeft > 0) { F.spawnT -= dt; if (F.spawnT <= 0) { spawnEnemy(); F.spawnT = 0.85; } }
+      var sp = 255; p.vx = 0;
+      if (keys.left) { p.x -= sp * dt; p.face = -1; p.vx = -sp; }
+      if (keys.right) { p.x += sp * dt; p.face = 1; p.vx = sp; }
+      if (keys.up) p.y -= 145 * dt;
+      if (keys.down) p.y += 145 * dt;
+      if (keys.dash) p.x += p.face * 300 * dt;
+      if (pointer.active) { p.x += clamp(pointer.x - p.x, -sp * dt * 1.6, sp * dt * 1.6); p.y += clamp(pointer.y - p.y, -110 * dt, 110 * dt); if (pointer.x !== p.x) p.face = pointer.x > p.x ? 1 : -1; }
+      p.x = clamp(p.x, 42, W - 42); p.y = clamp(p.y, 305, H - 24);
+      p.walkPh += dt * (Math.abs(p.vx) > 5 ? 11 : 2.5);
+      p.block = !!keys.block && p.attack <= 0;
+      if (p.atkCd > 0) p.atkCd -= dt;
+      if (p.attack > 0) p.attack -= dt;
+      if (p.hurt > 0) p.hurt -= dt;
+      F.enemies.forEach(function (e) {
+        if (e.dead) return;
+        if (e.hurt > 0) e.hurt -= dt;
+        if (e.attack > 0) e.attack -= dt;
+        e.aiT -= dt; e.walkPh += dt * 8;
+        if (e.winded > 0) { e.winded -= dt; return; }
+        var dx = p.x - e.x, dy = p.y - e.y;
+        e.face = dx > 0 ? 1 : -1;
+        var enraged = e.isBoss && e.hp < 130;
+        if (Math.abs(dx) > 56) e.x += (dx > 0 ? 1 : -1) * e.speed * (enraged ? 1.45 : 1) * dt;
+        else if (Math.abs(dy) > 12) e.y += (dy > 0 ? 1 : -1) * 42 * dt;
+        e.x = clamp(e.x, 30, W - 20); e.y = clamp(e.y, 305, H - 24);
+        if (Math.abs(dx) <= 60 && Math.abs(dy) < 50 && e.aiT <= 0) {
+          e.aiT = e.isBoss ? 0.9 : 1.05 + Math.random() * 0.65;
+          e.attack = 0.18; e.attackType = 'punch';
+          if (e.isBoss && Math.random() < 0.3) { e.winded = 1.1; burst(e.x, e.y - 90, '#c77dff', 8, 140); }
+          else enemyHitPlayer(e);
+        }
+      });
+      F.enemies = F.enemies.filter(function (e) { return !e.dead; });
+      if (F.spawnLeft <= 0 && F.enemies.length === 0 && p.hp > 0 && !over) {
+        if (F.story) {
+          if (F.stage >= 3) { gameOver(true); return; }
+          F.stage++; p.hp = Math.min(100, p.hp + 30); F.score += 250; beep(660, 0.16, 'triangle', 0.06);
+        } else { F.wave++; p.hp = Math.min(100, p.hp + 20); F.score += 100; beep(660, 0.16, 'triangle', 0.06); }
+        startFighterWave();
+      }
+      stepParts(dt);
+    }
+    function drawBar(x, y, w, h, frac, color, label) {
+      ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(x, y, w, h + 14);
+      ctx.fillStyle = '#fff'; ctx.font = '700 11px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(label, x + 5, y + 11);
+      ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(x + 5, y + 15, w - 10, h - 4);
+      ctx.fillStyle = color; ctx.fillRect(x + 5, y + 15, (w - 10) * clamp(frac, 0, 1), h - 4);
+    }
+    function drawFighterFigure(f) {
+      var s = f.scale;
+      ctx.save(); ctx.translate(f.x, f.y); ctx.scale(f.face * s, s);
+      ctx.fillStyle = 'rgba(0,0,0,.35)';
+      ctx.beginPath(); ctx.ellipse(0, 4, 27, 6, 0, 0, 7); ctx.fill();
+      var swing = Math.sin(f.walkPh) * (Math.abs(f.vx) > 5 || !f.isPlayer ? 5 : 1.5);
+      if (f.isPlayer && Math.abs(f.vx) <= 5) swing = Math.sin(f.walkPh) * 1.5;
+      ctx.strokeStyle = '#1c2b33'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, -50); ctx.lineTo(-8 + swing, -2); ctx.moveTo(0, -50); ctx.lineTo(10 - swing, -2); ctx.stroke();
+      ctx.fillStyle = f.hurt > 0 ? '#ffffff' : f.shirt;
+      ctx.fillRect(-13, -88, 26, 40);
+      ctx.strokeStyle = f.skin; ctx.lineWidth = 7;
+      ctx.beginPath();
+      if (f.attack > 0 && f.attackType === 'punch') { ctx.moveTo(8, -80); ctx.lineTo(40, -78); }
+      else if (f.block) { ctx.moveTo(8, -80); ctx.lineTo(21, -64); }
+      else { ctx.moveTo(8, -80); ctx.lineTo(16, -58); }
+      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-8, -80); ctx.lineTo(-16, -58); ctx.stroke();
+      if (f.attack > 0 && f.attackType === 'kick') { ctx.strokeStyle = '#1c2b33'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, -50); ctx.lineTo(42, -44); ctx.stroke(); }
+      ctx.fillStyle = f.skin; ctx.beginPath(); ctx.arc(0, -101, 12, 0, 7); ctx.fill();
+      if (f.isBoss) { ctx.fillStyle = '#f7c948'; ctx.fillRect(-12, -118, 24, 6); ctx.fillStyle = '#c77dff'; ctx.fillRect(-13, -90, 26, 5); }
+      if (f.winded > 0) { ctx.fillStyle = '#f7c948'; ctx.font = '800 15px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('★ ★', 0, -126); }
+      ctx.restore();
+      var w = 56 * f.scale;
+      ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(f.x - w / 2, f.y - 134 * f.scale, w, 7);
+      ctx.fillStyle = f.isPlayer ? '#62c8a9' : (f.isBoss ? '#c77dff' : '#ef8378');
+      ctx.fillRect(f.x - w / 2, f.y - 134 * f.scale, w * clamp(f.hp / f.maxhp, 0, 1), 7);
+    }
+    function drawFighterScene() {
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      if (F.story && F.stage === 2) { g.addColorStop(0, '#0c1320'); g.addColorStop(1, '#1d2733'); }
+      else if (F.story && F.stage === 3) { g.addColorStop(0, '#1c0d13'); g.addColorStop(1, '#37222c'); }
+      else { g.addColorStop(0, '#101725'); g.addColorStop(1, '#27354a'); }
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(0,0,0,.4)';
+      for (var i = 0; i < 8; i++) { var bx = i * 128, bh = 110 + ((i * 67) % 90); ctx.fillRect(bx, 300 - bh, 112, bh); }
+      ctx.fillStyle = 'rgba(247,201,72,.55)';
+      for (var b2 = 0; b2 < 8; b2++) for (var wy = 0; wy < 3; wy++) for (var wx = 0; wx < 3; wx++) { if ((b2 + wy + wx) % 3 === 0) ctx.fillRect(b2 * 128 + 16 + wx * 34, 168 + wy * 38, 13, 17); }
+      ctx.font = '800 25px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'left';
+      if (!F.story || F.stage === 1) { ctx.fillStyle = '#f7c948'; ctx.fillText('SKYLINE', 56, 118); }
+      if (F.story && F.stage === 2) { ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillText('THE ALLEY', 56, 118); }
+      if (F.story && F.stage === 3) { ctx.fillStyle = '#ef8378'; ctx.fillText('KING VIPER’S TURF', 56, 118); }
+      ctx.fillStyle = (F.story && F.stage === 2) ? '#20262b' : '#262b31';
+      ctx.fillRect(0, 300, W, H - 300);
+      ctx.fillStyle = 'rgba(247,201,72,.45)';
+      for (var lx = 8; lx < W; lx += 64) ctx.fillRect(lx, 416, 34, 5);
+      var all = [F.player].concat(F.enemies);
+      all.sort(function (a, b) { return a.y - b.y; });
+      all.forEach(drawFighterFigure);
+      drawParts();
+      drawBar(18, 16, 264, 14, F.player.hp / 100, '#62c8a9', 'YOU');
+      var boss = null;
+      F.enemies.forEach(function (e) { if (e.isBoss) boss = e; });
+      if (boss) drawBar(W - 282, 16, 264, 14, boss.hp / boss.maxhp, '#c77dff', 'KING VIPER');
+      if (F.combo >= 2) { ctx.fillStyle = '#f7c948'; ctx.font = '800 23px "Bitter", serif'; ctx.textAlign = 'left'; ctx.fillText('COMBO ×' + F.combo + (F.combo >= 8 ? ' — DOUBLE DAMAGE' : ''), 20, 76); }
+      if (F.stateT > 0) { ctx.fillStyle = '#fff'; ctx.font = '700 36px "Bitter", serif'; ctx.textAlign = 'center'; ctx.fillText(F.banner, W / 2, 128); ctx.textAlign = 'left'; }
+    }
+
+    // ---------- Engine ----------
+    function draw() { if (mode === 'defender') drawDefender(); else drawFighterScene(); }
+    function updateHud() {
+      if (mode === 'defender' && D) {
+        hudScore.textContent = 'Score ' + D.score;
+        hudLives.textContent = 'Lives ' + D.lives + (D.ship.shield ? ' · Shield up' : '');
+        hudWave.textContent = 'Wave ' + D.wave;
+        hudExtra.textContent = 'Best ' + best.defender;
+      } else if (F) {
+        hudScore.textContent = 'Score ' + F.score;
+        hudLives.textContent = 'Health ' + Math.ceil(F.player.hp) + '%';
+        hudWave.textContent = F.story ? ('Stage ' + F.stage + ' of 3') : ('Wave ' + F.wave);
+        hudExtra.textContent = 'Combo ×' + F.combo + ' · Best ' + best[mode];
+      }
+    }
+    function loop(t) {
+      if (!running) return;
+      var dt = Math.min(0.033, ((t - lastT) / 1000) || 0.016);
+      lastT = t;
+      if (!paused && !over) {
+        if (mode === 'defender') stepDefender(dt); else stepFighter(dt);
+        draw(); updateHud();
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+    function showOverlay(title, text, btn) {
+      overlayTitle.textContent = title;
+      overlayText.textContent = text;
+      startBtn.textContent = btn;
+      overlay.hidden = false;
+    }
+    function startGame() {
+      if (!mode) return;
+      if (mode === 'defender') defenderReset(); else fighterReset(mode === 'fight');
+      parts = mode === 'defender' ? parts : parts;
+      over = false; paused = false; running = true;
+      overlay.hidden = true;
+      pauseBtn.textContent = 'Pause';
+      lastT = performance.now();
+      if (rafId) cancelAnimationFrame(rafId);
+      draw(); updateHud();
+      rafId = requestAnimationFrame(loop);
+      beep(520, 0.08, 'triangle', 0.05);
+    }
+    function gameOver(won) {
+      over = true; running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      var score = mode === 'defender' ? D.score : F.score;
+      if (score > best[mode]) best[mode] = score;
+      draw(); updateHud();
+      var title, text;
+      if (won) { title = 'You took the block back!'; text = 'King Viper is down and Dre is free. Final score ' + score + ' — best ' + best[mode] + '. Play again to beat it.'; }
+      else if (mode === 'defender') { title = 'Game over'; text = 'The wave got through. Final score ' + score + ' — best ' + best[mode] + '. One more run?'; }
+      else if (mode === 'fight') { title = 'The Vipers hold the block… this time'; text = 'Final score ' + score + ' — best ' + best[mode] + '. Heal up and run it back.'; }
+      else { title = 'Down on the block'; text = 'You cleared ' + (F.wave - 1) + (F.wave === 2 ? ' wave' : ' waves') + '. Final score ' + score + ' — best ' + best[mode] + '.'; }
+      beep(won ? 780 : 140, 0.25, 'triangle', 0.06);
+      showOverlay(title, text, '▶ Play again');
+    }
+    function togglePause() {
+      if (!running || over) return;
+      paused = !paused;
+      pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+      if (paused) showOverlay('Paused', GAMES[mode].name + ' is paused.', '▶ Resume');
+      else overlay.hidden = true;
+    }
+    function buildTouch() {
+      touchEl.innerHTML = '';
+      function btn(label, code, cls) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'touch-btn' + (cls ? ' ' + cls : '');
+        b.textContent = label; b.setAttribute('aria-label', label);
+        b.addEventListener('pointerdown', function (e) { e.preventDefault(); keys[code] = true; if (code === 'punch') fighterAttack('punch'); if (code === 'kick') fighterAttack('kick'); });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function (e) { e.preventDefault(); keys[code] = false; }); });
+        b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        return b;
+      }
+      var left = document.createElement('div'); left.className = 'touch-group';
+      var right = document.createElement('div'); right.className = 'touch-group';
+      left.appendChild(btn('◀', 'left')); left.appendChild(btn('▶', 'right')); left.appendChild(btn('▲', 'up')); left.appendChild(btn('▼', 'down'));
+      if (mode === 'defender') right.appendChild(btn('FIRE', 'fire', 'wide'));
+      else { right.appendChild(btn('PUNCH', 'punch')); right.appendChild(btn('KICK', 'kick')); right.appendChild(btn('BLOCK', 'block')); }
+      touchEl.appendChild(left); touchEl.appendChild(right);
+    }
+    function openGame(nextMode, trigger) {
+      mode = nextMode; lastTrigger = trigger || null;
+      running = false; paused = false; over = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (mode === 'defender') defenderReset(); else fighterReset(mode === 'fight');
+      stageName.textContent = GAMES[mode].name;
+      stageKicker.textContent = GAMES[mode].kicker;
+      helpEl.innerHTML = GAMES[mode].help;
+      buildTouch();
+      stage.hidden = false;
+      pauseBtn.textContent = 'Pause';
+      draw(); updateHud();
+      showOverlay(GAMES[mode].name, GAMES[mode].intro, '▶ Start game');
+      stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      startBtn.focus({ preventScroll: true });
+    }
+    function closeGame() {
+      running = false; paused = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      stage.hidden = true; mode = null;
+      keys = {};
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    document.querySelectorAll('[data-game]').forEach(function (button) {
+      button.addEventListener('click', function () { openGame(button.dataset.game, button); });
+    });
+    startBtn.addEventListener('click', function () { if (paused) togglePause(); else startGame(); });
+    pauseBtn.addEventListener('click', togglePause);
+    closeBtn.addEventListener('click', closeGame);
+    soundBtn.addEventListener('click', function () {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? 'Sound: On' : 'Sound: Off';
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
+      if (soundOn) beep(660, 0.07, 'triangle', 0.05);
+    });
+
+    function codeFor(key) {
+      switch (key) {
+        case 'ArrowLeft': case 'a': case 'A': return 'left';
+        case 'ArrowRight': case 'd': case 'D': return 'right';
+        case 'ArrowUp': case 'w': case 'W': return 'up';
+        case 'ArrowDown': case 's': case 'S': return 'down';
+        case ' ': return 'fire';
+        case 'j': case 'J': return 'punch';
+        case 'k': case 'K': return 'kick';
+        case 'l': case 'L': return 'block';
+        case 'Shift': return 'dash';
+        default: return null;
+      }
+    }
+    document.addEventListener('keydown', function (e) {
+      if (!mode || stage.hidden) return;
+      if (e.target && e.target.matches && e.target.matches('input, textarea, select')) return;
+      if (e.key === 'Escape') { closeGame(); return; }
+      if (e.key === 'p' || e.key === 'P') { togglePause(); return; }
+      var code = codeFor(e.key);
+      if (code) {
+        if (['left', 'right', 'up', 'down', 'fire'].indexOf(code) >= 0) e.preventDefault();
+        if (!e.repeat) { if (code === 'punch') fighterAttack('punch'); if (code === 'kick') fighterAttack('kick'); }
+        keys[code] = true;
+      }
+    });
+    document.addEventListener('keyup', function (e) {
+      var code = codeFor(e.key);
+      if (code) keys[code] = false;
+    });
+    function canvasPos(e) {
+      var r = canvas.getBoundingClientRect();
+      pointer.x = (e.clientX - r.left) / r.width * W;
+      pointer.y = (e.clientY - r.top) / r.height * H;
+    }
+    canvas.addEventListener('pointerdown', function (e) { e.preventDefault(); pointer.active = true; canvasPos(e); if (mode === 'defender') keys.fire = true; });
+    canvas.addEventListener('pointermove', function (e) { if (pointer.active) canvasPos(e); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+      canvas.addEventListener(ev, function () { pointer.active = false; if (mode === 'defender') keys.fire = false; });
+    });
+  })();
+  </script>
+</body>
+</html>

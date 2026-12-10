@@ -8,15 +8,15 @@ Ready to copy-paste posts for **Skyline Home and Commercial Cleaning** and **Sky
 
 Canopies • Chairs • Tables • Party Supplies – Everything You Need for an Unforgettable Event!
 
-Birthdays, cookouts, graduations, family reunions — a $105 flat delivery & pickup fee applies per order, in addition to the package price; setup is not provided. Message or call (844) 438-0762, or email info@skylineeventrentals.org to reserve your date. Dates fill fast in party season!
+Birthdays, cookouts, graduations, family reunions — setup is not provided. Message or call (844) 438-0762, or email info@skylineeventrentals.org to reserve your date. Dates fill fast in party season!
 
 ## 2. Instagram caption (rentals)
 
-Your event, upgraded. ⛺✨ Canopies, chairs, tables & party supplies — a $105 flat delivery & pickup fee applies per order, in addition to the package price; setup is not provided. Now booking in Philadelphia & nearby. DM, call (844) 438-0762, or email info@skylineeventrentals.org #PhillyEvents #PartyRentals #EventRentals #SkylineEventRentals
+Your event, upgraded. ⛺✨ Canopies, chairs, tables & party supplies — setup is not provided. Now booking in Philadelphia & nearby. DM, call (844) 438-0762, or email info@skylineeventrentals.org #PhillyEvents #PartyRentals #EventRentals #SkylineEventRentals
 
 ## 3. Short promo (stories, status, flyers)
 
-🎪 SKYLINE EVENT RENTALS — Canopies • Chairs • Tables • Party Supplies. A $105 flat delivery & pickup fee applies per order, in addition to the package price; setup is not provided. Call/text (844) 438-0762 or email info@skylineeventrentals.org to book your date!
+🎪 SKYLINE EVENT RENTALS — Canopies • Chairs • Tables • Party Supplies. Setup is not provided. Call/text (844) 438-0762 or email info@skylineeventrentals.org to book your date!
 
 ## 4. Cleaning post — Facebook / Nextdoor / Craigslist
 

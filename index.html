@@ -1430,15 +1430,6 @@
       opacity: .75;
     }
 
-    .cart-delivery {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 13px 0 0;
-      font-weight: 700;
-    }
-    .cart-delivery[hidden] { display: none; }
-
     .cart-total {
       display: flex;
       justify-content: space-between;
@@ -2273,12 +2264,11 @@
         <p class="tagline">Canopies • Chairs • Tables • Party Supplies — Everything You Need for an Unforgettable Event!</p>
       </div>
       <aside class="next-card" aria-label="Top priorities">
-        <h2>Set these two details next</h2>
+        <h2>Set this detail next</h2>
         <ol class="next-list">
-          <li><span class="num">1</span><span>Delivery service area</span></li>
-          <li><span class="num">2</span><span>Confirm the zero inventory counts in the tracker</span></li>
+          <li><span class="num">1</span><span>Confirm the zero inventory counts in the tracker</span></li>
         </ol>
-        <p class="next-note">The phone, email, daily rates, package prices, delivery &amp; pickup service, no-setup policy, full-payment-at-booking rule, PayPal, and Cash App are confirmed.</p>
+        <p class="next-note">The phone, email, daily rates, package prices, no-setup policy, full-payment-at-booking rule, PayPal, and Cash App are confirmed.</p>
       </aside>
     </section>
 
@@ -2352,7 +2342,7 @@
           <div>
             <h4 id="booking-terms-title">Booking &amp; payment terms</h4>
             <ul class="booking-term-list">
-              <li>A $105 flat delivery &amp; pickup fee applies per order, in addition to the package price; setup is not provided</li>
+              <li>Setup is not provided</li>
               <li>Full payment is due upfront at booking to reserve your date</li>
               <li>PayPal: <a href="https://www.paypal.com/paypalme/5SCQLZAT75HTY" target="_blank" rel="noopener noreferrer"><strong>paypal.me/5SCQLZAT75HTY</strong></a></li>
               <li><a href="tel:+18444380762">Call</a> or <a href="sms:+18444380762">text</a> (844) 438-0762 · <a href="mailto:info@skylineeventrentals.org">Email info@skylineeventrentals.org</a></li>
@@ -2586,25 +2576,25 @@
           <div class="product-group" aria-labelledby="packages-shop-title">
             <h4 id="packages-shop-title">Party packages</h4>
             <div class="product-row">
-              <span class="product-name"><strong>Party Starter package</strong><small>$105 flat delivery per order</small></span>
+              <span class="product-name"><strong>Party Starter package</strong></span>
               <span class="product-price">$180</span>
               <input class="product-qty" id="qty-party-starter" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Party Starter quantity">
               <button class="add-cart-btn" type="button" data-product="party-starter" data-name="Party Starter package" data-price-cents="18000" data-qty="qty-party-starter">Add</button>
             </div>
             <div class="product-row">
-              <span class="product-name"><strong>Backyard Bash package</strong><small>$105 flat delivery per order</small></span>
+              <span class="product-name"><strong>Backyard Bash package</strong></span>
               <span class="product-price">$275</span>
               <input class="product-qty" id="qty-backyard-bash" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Backyard Bash quantity">
               <button class="add-cart-btn" type="button" data-product="backyard-bash" data-name="Backyard Bash package" data-price-cents="27500" data-qty="qty-backyard-bash">Add</button>
             </div>
             <div class="product-row">
-              <span class="product-name"><strong>Tiki Time package</strong><small>$105 flat delivery per order</small></span>
+              <span class="product-name"><strong>Tiki Time package</strong></span>
               <span class="product-price">$270</span>
               <input class="product-qty" id="qty-tiki-time" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Tiki Time quantity">
               <button class="add-cart-btn" type="button" data-product="tiki-time" data-name="Tiki Time package" data-price-cents="27000" data-qty="qty-tiki-time">Add</button>
             </div>
             <div class="product-row">
-              <span class="product-name"><strong>Pool Party package</strong><small>$105 flat delivery per order</small></span>
+              <span class="product-name"><strong>Pool Party package</strong></span>
               <span class="product-price">$240</span>
               <input class="product-qty" id="qty-pool-party" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Pool Party quantity">
               <button class="add-cart-btn" type="button" data-product="pool-party" data-name="Pool Party package" data-price-cents="24000" data-qty="qty-pool-party">Add</button>
@@ -2651,10 +2641,8 @@
           <p class="cart-count" id="cart-count">0 items</p>
           <div class="cart-items" id="cart-items"></div>
           <p class="cart-empty" id="cart-empty">Your cart is empty. Add a package or rental to begin.</p>
-          <div class="cart-delivery" id="cart-delivery" hidden><span>Delivery &amp; pickup — flat per order</span><strong>$105.00</strong></div>
           <div class="cart-total"><span>Total</span><strong id="cart-total">$0.00</strong></div>
           <ul class="cart-notes">
-            <li><strong>$105 flat delivery &amp; pickup per order.</strong> The $105 delivery fee applies to every order.</li>
             <li>Full payment is due upfront to reserve.</li>
             <li><strong>Payment options:</strong> PayPal or Cash App.</li>
             <li>The first 25% of every payment is a non-refundable retainer. The remainder is refundable if cancelled 7+ days before the event; no refund within 7 days.</li>
@@ -2668,7 +2656,7 @@
       <div class="business-model" aria-label="Rentals and shop comparison">
         <article>
           <strong>Rentals</strong>
-          <p>Canopies, chairs, and tables are available in the Philadelphia area. A $105 flat delivery &amp; pickup fee applies per order. Setup is not provided.</p>
+          <p>Canopies, chairs, and tables are available in the Philadelphia area. Setup is not provided.</p>
         </article>
         <article>
           <strong>Shop</strong>
@@ -2843,7 +2831,7 @@
         <p>The business phone number and email are included. Update the numbers below for this session if needed, then copy any post.</p>
       </div>
       <div class="flyer-gallery" aria-label="Business flyers — tap to enlarge">
-        <button class="flyer-thumb" type="button" data-flyer-src="assets/flyer-rentals.png" data-flyer-alt="Skyline Event Rentals rental menu flyer" data-flyer-caption="Rental flyer with rental rates for canopies, chairs, tables, the tiki bar, and party packages, plus $105 flat delivery. Call or text (844) 438-0762, scan the QR code, or visit skylineeventrentals.org.">
+        <button class="flyer-thumb" type="button" data-flyer-src="assets/flyer-rentals.png" data-flyer-alt="Skyline Event Rentals rental menu flyer" data-flyer-caption="Rental flyer with rental rates for canopies, chairs, tables, the tiki bar, and party packages. Call or text (844) 438-0762, scan the QR code, or visit skylineeventrentals.org.">
           <img src="assets/flyer-rentals.png" alt="Skyline Event Rentals rental menu flyer" loading="lazy">
           <span>Rentals</span>
         </button>
@@ -2874,7 +2862,7 @@
           <p><strong>Email:</strong> <a href="mailto:info@skylineeventrentals.org">info@skylineeventrentals.org</a></p>
           <div class="flyer-status">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" opacity=".22" d="M9 4h30v40H9z"/><path fill="none" stroke="currentColor" stroke-width="3" d="M9.5 4.5h29v39h-29zM16 15h16M16 22h16M16 29h10"/></svg>
-            <div><strong>Flyer details are ready</strong><p>The phone, email, rates, PayPal, Cash App, delivery &amp; pickup service, no-setup policy, and full-payment-at-booking rule are set.</p></div>
+            <div><strong>Flyer details are ready</strong><p>The phone, email, rates, PayPal, Cash App, no-setup policy, and full-payment-at-booking rule are set.</p></div>
           </div>
         </aside>
 
@@ -2885,17 +2873,17 @@
 
 Canopies • Chairs • Tables • Party Supplies – Everything You Need for an Unforgettable Event!
 
-Birthdays, cookouts, graduations, family reunions — a $105 flat delivery &amp; pickup fee applies per order, in addition to the package price; setup is not provided. Message or call (844) 438-0762, or email info@skylineeventrentals.org to reserve your date. Pay with PayPal at paypal.me/5SCQLZAT75HTY. Dates fill fast in party season!</p>
+Birthdays, cookouts, graduations, family reunions — setup is not provided. Message or call (844) 438-0762, or email info@skylineeventrentals.org to reserve your date. Pay with PayPal at paypal.me/5SCQLZAT75HTY. Dates fill fast in party season!</p>
           </article>
 
           <article class="post-card">
             <div class="post-top"><h3>Instagram caption</h3><button class="copy-btn" type="button" data-copy="post-2">Copy post</button></div>
-            <p class="post-text" id="post-2">Your event, upgraded. ⛺✨ Canopies, chairs, tables &amp; party supplies — a $105 flat delivery &amp; pickup fee applies per order, in addition to the package price; setup is not provided. Now booking in Philadelphia &amp; nearby. DM, call (844) 438-0762, or email info@skylineeventrentals.org 📞 PayPal: paypal.me/5SCQLZAT75HTY #PhillyEvents #PartyRentals #EventRentals #SkylineEventRentals</p>
+            <p class="post-text" id="post-2">Your event, upgraded. ⛺✨ Canopies, chairs, tables &amp; party supplies — setup is not provided. Now booking in Philadelphia &amp; nearby. DM, call (844) 438-0762, or email info@skylineeventrentals.org 📞 PayPal: paypal.me/5SCQLZAT75HTY #PhillyEvents #PartyRentals #EventRentals #SkylineEventRentals</p>
           </article>
 
           <article class="post-card">
             <div class="post-top"><h3>Short promo</h3><button class="copy-btn" type="button" data-copy="post-3">Copy post</button></div>
-            <p class="post-text" id="post-3">🎪 SKYLINE EVENT RENTALS — Canopies • Chairs • Tables • Party Supplies. A $105 flat delivery &amp; pickup fee applies per order, in addition to the package price; setup is not provided. Call/text (844) 438-0762 or email info@skylineeventrentals.org to book your date! PayPal: paypal.me/5SCQLZAT75HTY</p>
+            <p class="post-text" id="post-3">🎪 SKYLINE EVENT RENTALS — Canopies • Chairs • Tables • Party Supplies. Setup is not provided. Call/text (844) 438-0762 or email info@skylineeventrentals.org to book your date! PayPal: paypal.me/5SCQLZAT75HTY</p>
           </article>
 
           <article class="post-card">
@@ -2954,7 +2942,7 @@ HOW TO APPLY: Apply through our website — go to the Now Hiring section on skyl
         <p>Do these in order so the marketing and booking tools work together.</p>
       </div>
       <ol class="roadmap">
-        <li><strong>Confirm inventory &amp; area</strong><span>Record what you currently own and define the delivery service area.</span></li>
+        <li><strong>Confirm inventory &amp; area</strong><span>Record what you currently own and define your service area.</span></li>
         <li><strong>Collect full payment</strong><span>Take full payment upfront at booking through PayPal or Cash App to reserve the date, then record it in the tracker.</span></li>
         <li><strong>Publish everywhere</strong><span>Push the posts and flyers to Facebook, Instagram, Nextdoor, Craigslist, Thumbtack, TikTok, Google, and Yelp with clear pricing.</span></li>
         <li><strong>Build the back end</strong><span>Start every inquiry in the tracker, then compare supplier buys by payback period.</span></li>
@@ -3153,8 +3141,6 @@ HOW TO APPLY: Apply through our website — go to the Now Hiring section on skyl
     const cartEmpty = document.getElementById('cart-empty');
     const cartCount = document.getElementById('cart-count');
     const cartTotal = document.getElementById('cart-total');
-    const cartDelivery = document.getElementById('cart-delivery');
-    const DELIVERY_FEE_CENTS = 10500;
     const paypalCheckout = document.getElementById('paypal-checkout');
     const paypalNote = document.getElementById('paypal-note');
 
@@ -3225,9 +3211,7 @@ HOW TO APPLY: Apply through our website — go to the Now Hiring section on skyl
 
       cartEmpty.hidden = cart.size > 0;
       cartCount.textContent = `${itemCount} ${itemCount === 1 ? 'item' : 'items'}`;
-      const deliveryCents = cart.size > 0 ? DELIVERY_FEE_CENTS : 0;
-      cartDelivery.hidden = deliveryCents === 0;
-      const grandTotalCents = totalCents + deliveryCents;
+      const grandTotalCents = totalCents;
       cartTotal.textContent = formatMoney(grandTotalCents);
 
       if (grandTotalCents > 0 && grandTotalCents % 100 === 0) {

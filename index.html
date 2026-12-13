@@ -973,7 +973,7 @@
 
     /* Section photos, trust strip, how-it-works, FAQ */
     .section-photo { margin: 0 0 18px; }
-    .section-photo img {
+    .section-photo img, .section-photo video {
       width: 100%;
       height: clamp(230px, 36vw, 430px);
       object-fit: cover;
@@ -987,7 +987,7 @@
       gap: 12px;
       margin: 0 0 18px;
     }
-    .cleaning-gallery img {
+    .cleaning-gallery img, .cleaning-gallery video {
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
@@ -1007,7 +1007,7 @@
       gap: 12px;
       margin: 0 0 18px;
     }
-    .job-gallery img {
+    .job-gallery img, .job-gallery video {
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
@@ -1078,7 +1078,7 @@
     .faq-item .detail-body a { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
 
     @media (max-width: 760px) {
-      .section-photo img { height: 220px; border-radius: 3px 26px 3px 26px; }
+      .section-photo img, .section-photo video { height: 220px; border-radius: 3px 26px 3px 26px; }
       .trust-strip { grid-template-columns: 1fr; }
       .how-steps { grid-template-columns: 1fr; }
       .how-it-works { padding: 21px; }
@@ -2012,7 +2012,7 @@
     <div class="cleaning-block">
     <section class="section" id="cleaning" aria-labelledby="cleaning-title">
       <figure class="section-photo">
-        <img src="assets/cleaning-kitchen-action.webp" alt="Skyline cleaner wiping down a kitchen counter" width="1920" height="1280" loading="lazy" />
+        <video src="assets/videos/cleaning-kitchen.mp4" poster="assets/videos/cleaning-kitchen.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Skyline cleaner wiping down a kitchen counter"></video>
       </figure>
 
       <div class="section-heading">
@@ -2027,10 +2027,10 @@
       </ul>
 
       <div class="cleaning-gallery" aria-label="Skyline cleaners at work">
-        <img src="assets/cleaning-action-vacuum.webp" alt="Skyline cleaner vacuuming a living room" width="1920" height="1280" loading="lazy" />
-        <img src="assets/cleaning-action-mop.webp" alt="Skyline cleaner mopping a kitchen floor" width="1920" height="1280" loading="lazy" />
-        <img src="assets/cleaning-action-bathroom.webp" alt="Skyline cleaner wiping a bathroom mirror" width="1920" height="1280" loading="lazy" />
-        <img src="assets/cleaning-action-dusting.webp" alt="Skyline cleaner dusting shelves" width="1920" height="1280" loading="lazy" />
+        <video src="assets/videos/cleaning-living.mp4" poster="assets/videos/cleaning-living.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Skyline cleaner cleaning a living room floor"></video>
+        <video src="assets/videos/cleaning-mop.mp4" poster="assets/videos/cleaning-mop.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Skyline cleaner wiping a kitchen counter and sink"></video>
+        <video src="assets/videos/cleaning-bathroom.mp4" poster="assets/videos/cleaning-bathroom.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Skyline cleaner scrubbing a bathtub"></video>
+        <video src="assets/videos/cleaning-dusting.mp4" poster="assets/videos/cleaning-dusting.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Skyline cleaner mopping a living room floor"></video>
       </div>
 
       <div class="package-grid" aria-label="Standard cleaning rates by home size">
@@ -2078,7 +2078,7 @@
       </div>
 
       <figure class="section-photo">
-        <img src="assets/cleaning-office-action.webp" alt="Skyline cleaner wiping office glass in a commercial workspace" width="1920" height="1280" loading="lazy" />
+        <video src="assets/videos/cleaning-office.mp4" poster="assets/videos/cleaning-office.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Skyline cleaner deep cleaning a bathroom"></video>
       </figure>
 
       <ul class="trust-strip" aria-label="Why book with Skyline Home and Commercial Cleaning">
@@ -2131,8 +2131,8 @@
       </div>
 
       <div class="job-gallery" aria-label="Skyline junk removal crew at work">
-        <img src="assets/junk-action-loading.webp" alt="Skyline worker loading a couch into a plain white truck" width="1920" height="1280" loading="lazy" />
-        <img src="assets/junk-action-cleanout.webp" alt="Skyline worker carrying boxes and trash bags out of a garage to a plain trailer" width="1920" height="1280" loading="lazy" />
+        <video src="assets/videos/junk-loading.mp4" poster="assets/videos/junk-loading.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Skyline crew loading a couch into a truck"></video>
+        <video src="assets/videos/junk-cleanout.mp4" poster="assets/videos/junk-cleanout.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Skyline crew clearing out a garage"></video>
       </div>
 
       <div class="ops-grid">
@@ -2191,8 +2191,8 @@
       </div>
 
       <div class="job-gallery" aria-label="Skyline snow removal crew at work">
-        <img src="assets/snow-action-shovel.webp" alt="Skyline worker shoveling a driveway" width="1920" height="1280" loading="lazy" />
-        <img src="assets/snow-action-blower.webp" alt="Skyline worker clearing a driveway with a snow blower" width="1920" height="1280" loading="lazy" />
+        <video src="assets/videos/snow-shovel.mp4" poster="assets/videos/snow-shovel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Skyline worker shoveling a driveway"></video>
+        <video src="assets/videos/snow-blower.mp4" poster="assets/videos/snow-blower.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Skyline worker clearing a driveway with a snow blower"></video>
       </div>
 
       <div class="ops-grid">
